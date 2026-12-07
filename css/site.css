@@ -139,3 +139,9 @@ a:hover .arr,a:focus-visible .arr{transform:translateX(5px)}
   .js .rv{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* "Work with me" stands out in the nav as an outlined pill */
+.site-nav .nav-link.nav-cta{padding:.4rem .95rem;border:1px solid var(--ink);border-radius:999px}
+.site-nav .nav-link.nav-cta::after{display:none}
+.site-nav .nav-link.nav-cta:hover,.site-nav .nav-link.nav-cta:focus-visible,.site-nav .nav-link.nav-cta[aria-current]{background:var(--ink);color:#fff}
+@media(max-width:767.98px){.site-nav .nav-link.nav-cta{margin-top:.35rem}}

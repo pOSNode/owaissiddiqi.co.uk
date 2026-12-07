@@ -1,0 +1,8 @@
+/* Learn hub only */
+.learn-card{display:flex;flex-direction:column;text-decoration:none;color:var(--text)}
+.learn-card:hover{color:var(--text)}
+.learn-card h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0 0 .75rem}
+.learn-card p{font-size:1rem}
+.learn-card .go{margin-top:auto;padding-top:.5rem;font-weight:500;color:var(--ink)}
+.learn-card:hover .arr,.learn-card:focus-visible .arr{transform:translateX(5px)}
+.learn-more{margin:2.5rem 0 0;color:var(--muted)}
