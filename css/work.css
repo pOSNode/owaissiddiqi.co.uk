@@ -18,3 +18,15 @@ html:not(.js) .enq{display:none}
 .why p:not(.why-k){font-size:.97rem;margin:0}
 .sec-enq{padding-top:clamp(3rem,6vw,4.5rem)}
 .more-link{margin:1.25rem 0 0}
+.svc{padding-top:clamp(3rem,6vw,4.5rem)}
+.svc .hob h3{font-size:1.3rem}
+.tools-row{margin-top:2.5rem;display:flex;flex-wrap:wrap;align-items:center;gap:.75rem 1.5rem}
+.tools-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.tools-list li{padding:.35rem .9rem;background:#fff;border:1px solid var(--rule);border-radius:999px;font-size:.88rem;font-weight:500;color:var(--ink)}
+.who p{margin-bottom:0}
+.who h2{margin:0 0 1rem}
+.wq{margin:0;padding:1.4rem 1.6rem;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px}
+.wq p{margin:0;font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,2vw,1.35rem);line-height:1.5;color:var(--ink)}
+.wq footer{margin-top:.75rem;font-size:.85rem;font-weight:600;color:var(--ink)}
+.wq footer span{font-weight:400;color:var(--muted)}
+.work-big{font-size:clamp(1.7rem,3.2vw,2.4rem);margin:0 0 1rem}
