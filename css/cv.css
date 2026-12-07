@@ -4,16 +4,16 @@
 
 /* Stats along the bottom of the hero band */
 .stats{margin:clamp(3rem,7vw,5rem) 0 0;border-top:1px solid rgba(255,255,255,.28);display:grid;grid-template-columns:1fr 1fr}
-.stats>div{display:flex;flex-direction:column;padding:1.5rem 0 1.4rem}
-.stats>div:nth-child(odd){padding-right:1rem}
-.stats>div:nth-child(even){padding-left:1.25rem;border-left:1px solid var(--rule)}
-.stats>div:nth-child(-n+2){border-bottom:1px solid var(--rule)}
+.stats>*{display:flex;flex-direction:column;padding:1.5rem 0 1.4rem}
+.stats>*:nth-child(odd){padding-right:1rem}
+.stats>*:nth-child(even){padding-left:1.25rem;border-left:1px solid var(--rule)}
+.stats>*:nth-child(-n+2){border-bottom:1px solid var(--rule)}
 .stats .v{font-family:var(--serif);font-size:clamp(2rem,5vw,3rem);color:var(--on-navy);line-height:1;margin-bottom:.5rem}
 .stats .k{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--on-navy-2)}
 @media(min-width:768px){
   .stats{grid-template-columns:repeat(4,1fr)}
-  .stats>div{border-bottom:0!important;padding:1.9rem 0 1.7rem 1.75rem!important;border-left:1px solid var(--rule)}
-  .stats>div:first-child{border-left:0;padding-left:0!important}
+  .stats>*{border-bottom:0!important;padding:1.9rem 0 1.7rem 1.75rem!important;border-left:1px solid var(--rule)}
+  .stats>*:first-child{border-left:0;padding-left:0!important}
 }
 
 /* Skill chips, one dot colour per group */
@@ -52,3 +52,8 @@ html:not(.js) .skill-tabs{display:none}
   .viewer-alt{display:flex;flex-direction:column;align-items:center;gap:1rem;padding:2.75rem 1.5rem;text-align:center}
   .viewer-alt p{margin:0 0 .5rem;color:var(--muted)}
 }
+
+/* Industry Roles stat links to the experience page; the whole cell is the target */
+.hero .stats>a.stat-link{text-decoration:none;color:inherit}
+.stat-link .k{transition:color .2s}
+.stat-link:hover .k,.stat-link:focus-visible .k{color:var(--on-navy)}

@@ -1,0 +1,46 @@
+/* Industry experience page only */
+.hero .label a{color:var(--on-navy-2)}
+
+/* At-a-glance track in the hero: one stop per role, oldest first */
+.track{list-style:none;margin:clamp(2.5rem,6vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.track li{position:relative;border-top:1px solid rgba(255,255,255,.28)}
+.track a{display:flex;flex-direction:column;gap:.15rem;padding:1.4rem 1rem 1.2rem 0;text-decoration:none;color:var(--on-navy-2);transition:color .2s}
+.track a::before{content:'';position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--navy)}
+.track .yr{font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--on-navy)}
+.track .sc{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-top:.5rem}
+.track .co{font-size:.9rem}
+.track a:hover .co,.track a:focus-visible .co{color:var(--on-navy);text-decoration:underline;text-underline-offset:.2em}
+
+/* Timeline: date column, a line with a dot per role, then the card */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.role{position:relative;display:grid;grid-template-columns:1fr;gap:.75rem;padding:0 0 clamp(2.5rem,5vw,3.5rem) 2rem;scroll-margin-top:6rem}
+.role::before{content:'';position:absolute;left:5px;top:.6rem;bottom:0;width:1px;background:var(--rule)}
+.role:last-child::before{bottom:auto;height:2rem}
+.role::after{content:'';position:absolute;left:0;top:.35rem;width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--paper)}
+.when{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline}
+.when .d{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+.when .len{font-size:.8rem;color:var(--muted)}
+@media(min-width:992px){
+  .role{grid-template-columns:11rem 1fr;gap:2.5rem;padding-left:0}
+  .role::before{left:calc(11rem + 1.25rem - .5px)}
+  .role::after{left:calc(11rem + 1.25rem - 5.5px)}
+  .when{flex-direction:column;align-items:flex-end;text-align:right;padding-top:.1rem}
+}
+
+.card{background:#fff;border:1px solid var(--rule);border-top:3px solid var(--g);border-radius:10px;padding:clamp(1.4rem,3vw,2.1rem);box-shadow:0 2px 10px rgba(15,17,23,.04)}
+.card .sector{font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--g);margin:0 0 .5rem}
+.card h2{font-size:clamp(1.6rem,3vw,2.1rem);margin:0}
+.card .aka{font-size:.6em;color:var(--muted)}
+.card .title{font-weight:500;color:var(--ink);margin:.35rem 0 1rem}
+.card .sum{font-family:var(--serif);font-size:1.12rem;line-height:1.5;color:var(--ink);padding-bottom:1.25rem;margin-bottom:1.25rem;border-bottom:1px solid var(--rule)}
+.card h3{font-family:var(--sans);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark);margin:0 0 .45rem}
+.card p{font-size:.97rem}
+.card .grid{display:grid;gap:0 2.5rem}
+@media(min-width:768px){.card .grid{grid-template-columns:1fr 1fr}}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;list-style:none;margin:0 0 1.2rem;padding:0}
+.tags li{padding:.22rem .75rem;background:var(--paper);border:1px solid var(--rule);border-radius:999px;color:var(--ink);font-size:.82rem;font-weight:500;line-height:1.5}
+.know{margin:0;padding-left:1.1rem;font-size:.95rem}
+.know li{margin-bottom:.35rem}
+.know li::marker{color:var(--g)}
+
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.75rem}
