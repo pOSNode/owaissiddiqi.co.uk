@@ -27,7 +27,7 @@
 .post-body table{width:100%;border-collapse:collapse;font-size:.92rem;margin:0;--bs-table-bg:transparent}
 .post-body th,.post-body td{border:0;border-bottom:1px solid var(--rule);padding:.55rem .75rem;vertical-align:top;text-align:left}
 .post-body thead th,.post-body tr:first-child th{border-bottom:1px solid var(--ink);color:var(--ink);font-weight:600}
-.post-body .table-dark th,.post-body .table-dark td{--bs-table-bg:var(--navy);--bs-table-color:var(--on-navy);background:var(--navy);color:var(--on-navy)}
+.post-body .table-dark tr>th,.post-body .table-dark tr>td{--bs-table-bg:var(--navy);--bs-table-color:var(--on-navy);background:var(--navy);color:var(--on-navy)}
 .post-body .table-hover tbody tr:hover>*{--bs-table-bg-state:var(--paper-2)}
 
 /* Quotes */
