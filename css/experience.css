@@ -141,3 +141,52 @@ html:not(.js) .tl-toggle{display:none}
 .res .ve{font-size:.85rem;color:var(--text);margin-top:.15rem}
 .res .from{display:inline-block;margin-left:.5rem;padding:.05rem .5rem;border-radius:999px;font-size:.7rem;font-weight:600;color:#fff;background:var(--g);vertical-align:1px}
 .res .ctx{font-size:.9rem;color:var(--text);margin-top:.6rem;padding-left:.8rem;border-left:2px solid var(--g)}
+
+/* Header: the four strengths as short lines */
+.hero-lines{list-style:none;margin:2rem 0 0;padding:0;display:grid;gap:.7rem 2.5rem;max-width:62rem}
+@media(min-width:992px){.hero-lines{grid-template-columns:1fr 1fr}}
+.hero-lines li{color:var(--on-navy-2);font-size:.95rem;line-height:1.55;padding-left:1rem;border-left:2px solid var(--hero-red)}
+.hero-lines b{color:var(--on-navy);font-weight:600}
+
+/* Jump bar: navy so it stands apart from the site nav */
+.jump{position:sticky;top:var(--navh,62px);z-index:1010;background:var(--navy);border-bottom:1px solid rgba(255,255,255,.12);box-shadow:0 8px 20px -12px rgba(8,12,27,.6)}
+.jump .wrap{display:flex;gap:1.75rem;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+.jump a{display:block;padding:.8rem 0;font-size:.88rem;font-weight:500;color:var(--on-navy-2);text-decoration:none;border-bottom:2px solid transparent}
+.jump a:hover,.jump a:focus-visible,.jump a.on{color:var(--on-navy);border-bottom-color:var(--hero-red)}
+.jump a:focus-visible{outline-color:var(--accent-lt)}
+#roles,#research,#skills,#contact{scroll-margin-top:calc(var(--navh,62px) + 3rem)}
+
+/* Testimonials */
+.quote{margin:0 0 1rem;padding:.75rem 1rem;border-left:3px solid var(--g,var(--accent));background:var(--paper)}
+.quote p{margin:0;font-family:var(--serif);font-style:italic;font-size:1rem;line-height:1.5;color:var(--ink)}
+.quote footer{margin-top:.35rem;font-size:.8rem;font-weight:600;color:var(--ink)}
+.quote footer span{font-weight:400;color:var(--muted)}
+.edu-card .quote{max-width:62ch;--g:var(--muted)}
+
+/* Company badges: initials in the role colour (not logos) */
+.co-row{display:flex;align-items:center;gap:1rem;margin-bottom:.1rem}
+.co-badge{flex:none;display:grid;place-items:center;width:50px;height:50px;border-radius:12px;background:var(--gt,var(--g));color:#fff;font-family:var(--serif);font-size:1.1rem;letter-spacing:.02em}
+
+/* Skill view tabs */
+html:not(.js) .sk-tabs{display:none}
+.sk-tabs{display:inline-flex;gap:.25rem;padding:.25rem;border:1px solid var(--rule);border-radius:999px;background:var(--paper);margin-bottom:1rem}
+.sk-tab{border:0;background:transparent;border-radius:999px;padding:.4rem 1.05rem;font:500 .86rem/1.3 var(--sans);color:var(--ink);cursor:pointer}
+.sk-tab[aria-pressed=true]{background:var(--ink);color:#fff}
+.js .sk-view[hidden]{display:none}
+html:not(.js) .sk-view+.sk-view{margin-top:2rem}
+
+/* Role profile radars */
+.rds{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
+@media(min-width:992px){.rds{grid-template-columns:repeat(4,1fr)}}
+.rd{display:flex;flex-direction:column;align-items:center;text-decoration:none;border:1px solid var(--rule);border-top:3px solid var(--g);border-radius:10px;padding:.8rem .5rem .7rem;background:var(--paper);transition:transform .2s var(--ease),box-shadow .2s var(--ease)}
+.rd:hover,.rd:focus-visible{transform:translateY(-3px);box-shadow:0 12px 26px rgba(15,17,23,.1)}
+.rd .yr{font-family:var(--serif);font-size:1rem;color:var(--gt)}
+.rd svg{width:100%;max-width:200px;display:block;overflow:visible}
+.rd .nm{font-size:.85rem;font-weight:600;color:var(--ink)}
+.rd .rg{fill:none;stroke:var(--rule)}
+.rd line{stroke:var(--rule)}
+.rd .rp{fill-opacity:.3;stroke-width:2;stroke-linejoin:round}
+.rd text{font:600 11px var(--sans);letter-spacing:.04em;fill:#9a948b}
+.rd text.on{fill:var(--ink)}
+.rd-key{font-size:.8rem;color:var(--muted);margin:.9rem 0 0}
+.rd-key b{font-weight:600;color:var(--ink)}
