@@ -1,25 +1,13 @@
 /* Work with me page only */
-.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2.25rem}
-.proof-list{margin:1.25rem 0 1.5rem;padding-left:1.1rem}
-.proof-list li{margin-bottom:.5rem}
-.proof-list li::marker{color:var(--accent)}
-.cta-row{display:flex;gap:1.5rem}
-.wq{margin:0 0 1.25rem;padding:1.1rem 1.3rem;background:#fff;border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:8px}
-.wq p{margin:0;font-family:var(--serif);font-style:italic;font-size:1.15rem;line-height:1.5;color:var(--ink)}
-.wq footer{margin-top:.5rem;font-size:.85rem;font-weight:600;color:var(--ink)}
-.wq footer span{font-weight:400;color:var(--muted)}
-.steps{list-style:none;margin:0;padding:0;counter-reset:s;display:grid;gap:1rem}
-@media(min-width:768px){.steps{grid-template-columns:repeat(3,1fr)}}
-.steps li{counter-increment:s;padding:1.2rem 1.2rem 1.2rem 3.6rem;position:relative;background:#fff;border:1px solid var(--rule);border-radius:10px}
-.steps li::before{content:counter(s);position:absolute;left:1.1rem;top:1.1rem;width:1.8rem;height:1.8rem;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--on-navy);font-family:var(--serif)}
-.steps b{display:block;color:var(--ink)}
-.enq-note{color:var(--text);margin-top:1rem}
-.enq{background:#fff;border:1px solid var(--rule);border-radius:12px;padding:clamp(1.1rem,3vw,1.75rem)}
+.work-h{font-size:clamp(1.5rem,2.6vw,1.9rem);margin:0 0 1rem}
+.areas{list-style:none;margin:0;padding:0}
+.areas li{padding:.7rem 0;border-bottom:1px solid var(--rule);font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+.areas li:first-child{border-top:1px solid var(--rule)}
+.enq{max-width:34rem}
 .enq .f{margin-bottom:1rem}
 .enq label{display:block;font-size:.85rem;font-weight:600;color:var(--ink);margin-bottom:.35rem}
-.enq label span{font-weight:400;color:var(--muted)}
 .enq input,.enq select,.enq textarea{width:100%;padding:.65rem .8rem;border:1px solid #b9b2a6;border-radius:6px;background:#fff;font:inherit;font-size:.95rem;color:var(--ink)}
 .enq input:focus,.enq select:focus,.enq textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
-.enq .hint{font-size:.8rem;color:var(--muted);margin:.35rem 0 0}
+.enq .hint{font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
 .enq .err{color:var(--accent-dark);font-weight:500;font-size:.9rem}
 html:not(.js) .enq{display:none}
