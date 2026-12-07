@@ -102,11 +102,11 @@ html:not(.js) .sk-tabs{display:none}
 .st-cols a:hover,.st-cols a:focus-visible{color:var(--gt)}
 .st-cols .yr{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--gt)}
 .st-cols a+a{margin-left:4px}
-.st-track i{height:26px;margin:0 6px;border-radius:13px;box-shadow:inset 0 0 0 1px var(--gt)}
-.st-track i.jl{margin-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
-.st-track i.jr{margin-right:1px;border-top-right-radius:0;border-bottom-right-radius:0}
+.st-track i{height:26px;margin:0 6px;border-radius:13px;border:1px solid var(--gt)}
+.st-track i.jl{margin-left:0;border-left:0;border-top-left-radius:0;border-bottom-left-radius:0}
+.st-track i.jr{margin-right:0;border-right:0;border-top-right-radius:0;border-bottom-right-radius:0}
 .st1{background:var(--g)}
-.st-track .st0{box-shadow:none;background:transparent}
+.st-track .st0{border:0;background:transparent}
 .st-key{margin:1rem 0 0;font-size:.8rem;color:var(--muted)}
 
 .rds{display:grid;grid-template-columns:repeat(2,1fr);gap:.75rem}
@@ -132,7 +132,7 @@ html:not(.js) .sk-tabs{display:none}
   .st-cols .yr{font-size:.9rem}
   .st-track i{height:20px;margin:0 3px;border-radius:10px}
   .st-track i.jl{margin-left:0}
-  .st-track i.jr{margin-right:1px}
+  .st-track i.jr{margin-right:0}
 }
 .st-cols .short{display:none}
 @media(max-width:767.98px){.st-cols .full{display:none}.st-cols .short{display:inline;letter-spacing:.04em}}
