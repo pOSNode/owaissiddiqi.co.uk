@@ -18,12 +18,12 @@
 .role:last-child::before{bottom:auto;height:2rem}
 .role::after{content:'';position:absolute;left:0;top:.35rem;width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--paper)}
 .when{display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:baseline}
-.when .d{font-family:var(--serif);font-size:1.15rem;color:var(--ink)}
+.when .d{font-family:var(--serif);font-size:1.15rem;color:var(--ink);white-space:nowrap}
 .when .len{font-size:.8rem;color:var(--muted)}
 @media(min-width:992px){
-  .role{grid-template-columns:11rem 1fr;gap:2.5rem;padding-left:0}
-  .role::before{left:calc(11rem + 1.25rem - .5px)}
-  .role::after{left:calc(11rem + 1.25rem - 5.5px)}
+  .role{grid-template-columns:12.5rem 1fr;gap:2.5rem;padding-left:0}
+  .role::before{left:calc(12.5rem + 1.25rem - .5px)}
+  .role::after{left:calc(12.5rem + 1.25rem - 5.5px)}
   .when{flex-direction:column;align-items:flex-end;text-align:right;padding-top:.1rem}
 }
 
