@@ -11,3 +11,10 @@
 .enq .hint{font-size:.8rem;color:var(--muted);margin:.6rem 0 0}
 .enq .err{color:var(--accent-dark);font-weight:500;font-size:.9rem}
 html:not(.js) .enq{display:none}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:2rem}
+.why{padding-bottom:0}
+.why-k::before{content:"";display:block;width:2.5rem;height:2px;background:var(--accent);margin-bottom:.9rem}
+.why-k{font-family:var(--serif);font-size:1.25rem;color:var(--ink);margin:0 0 .4rem}
+.why p:not(.why-k){font-size:.97rem;margin:0}
+.sec-enq{padding-top:clamp(3rem,6vw,4.5rem)}
+.more-link{margin:1.25rem 0 0}
