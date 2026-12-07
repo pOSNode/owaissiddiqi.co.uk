@@ -1,33 +1,15 @@
 /* Industry experience page only */
 .hero .label a{color:var(--on-navy-2)}
 
-/* Dateline in the hero: one row per role or degree, bars sized to how long each lasted */
-.dl{--lab:16rem;margin-top:clamp(2.5rem,6vw,4rem)}
-.dl-key{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font-size:.75rem;color:var(--on-navy-2);margin:0 0 .9rem}
-.dl-key span::before{content:'';display:inline-block;width:18px;height:8px;border-radius:4px;margin-right:.5rem;vertical-align:middle;background:var(--on-navy)}
-.dl-key .k-edu::before{background:transparent;border:1px solid var(--on-navy-2)}
-.dl-key .k-now::before{background:linear-gradient(90deg,var(--on-navy) 40%,rgba(246,242,233,0))}
-.dl-rows{list-style:none;margin:0;padding:0}
-.dl-rows li{display:grid;grid-template-columns:var(--lab) 1fr;align-items:center;border-top:1px solid rgba(255,255,255,.08)}
-.dl-rows a{display:flex;flex-wrap:wrap;gap:0 .6rem;align-items:baseline;padding:.4rem 1rem .4rem 0;text-decoration:none;font-size:.88rem;line-height:1.35}
-.hero .dl-rows a{color:var(--on-navy)}
-.hero .dl-rows li.edu a{color:var(--on-navy-2)}
-.dl-rows .sc{font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--g)}
-.dl-rows a:hover .nm,.dl-rows a:focus-visible .nm{text-decoration:underline;text-underline-offset:.2em}
-.dl-rows .bar{position:relative;align-self:stretch;min-height:1.5rem}
-.dl-rows .bar::before{content:'';position:absolute;top:50%;left:var(--x);width:var(--w);min-width:8px;height:10px;transform:translateY(-50%);border-radius:5px;background:var(--g)}
-.dl-rows li.edu .bar::before{background:rgba(174,179,201,.15);border:1px solid var(--g)}
-.dl-rows li.now .bar::before{background:linear-gradient(90deg,var(--g) 55%,rgba(157,150,240,.15));border-radius:5px 0 0 5px}
-.dl-axis{position:relative;margin-left:var(--lab);height:1.7rem;border-top:1px solid rgba(255,255,255,.28);font-size:.72rem;color:var(--on-navy-2)}
-.dl-axis span{position:absolute;top:.4rem;left:var(--x);transform:translateX(-50%)}
-.dl-axis span::before{content:'';position:absolute;top:-.4rem;left:50%;height:5px;border-left:1px solid rgba(255,255,255,.28)}
-@media(max-width:767.98px){
-  .dl{--lab:0px}
-  .dl-rows li{grid-template-columns:1fr}
-  .dl-rows a{padding:.55rem 0 .1rem}
-  .dl-rows .bar{min-height:1.1rem;margin-bottom:.35rem}
-  .dl-axis span:nth-child(even){display:none}
-}
+/* At-a-glance track in the hero: one stop per role, oldest first */
+.track{list-style:none;margin:clamp(2.5rem,6vw,4rem) 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.track li{position:relative;border-top:1px solid rgba(255,255,255,.28)}
+.track a{display:flex;flex-direction:column;gap:.15rem;padding:1.4rem 1rem 1.2rem 0;text-decoration:none;color:var(--on-navy-2);transition:color .2s}
+.track a::before{content:'';position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--navy)}
+.track .yr{font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--on-navy)}
+.track .sc{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--g);margin-top:.5rem}
+.track .co{font-size:.9rem}
+.track a:hover .co,.track a:focus-visible .co{color:var(--on-navy);text-decoration:underline;text-underline-offset:.2em}
 
 /* Timeline: date column, a line with a dot per role, then the card */
 .tl{list-style:none;margin:0;padding:0;position:relative}
@@ -63,11 +45,6 @@
 
 .cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 2rem;margin-top:1.75rem}
 
-/* Headline number on each card */
-.card .big{display:flex;align-items:baseline;flex-wrap:wrap;gap:.25rem .85rem;margin:-.2rem 0 1.1rem}
-.card .big .n{font-family:var(--serif);font-size:clamp(2.2rem,4.5vw,3.1rem);line-height:1;letter-spacing:-.02em;color:var(--g)}
-.card .big .u{font-size:.85rem;line-height:1.35;color:var(--muted);max-width:18ch}
-
 /* Proof under a card: abstracts and related projects */
 .proof{display:grid;gap:1rem 2.5rem;margin-top:.75rem;padding-top:1.25rem;border-top:1px solid var(--rule)}
 @media(min-width:768px){.proof:has(>:nth-child(2)){grid-template-columns:3fr 2fr}}
@@ -87,16 +64,41 @@
 .edu-card p{font-size:.97rem;max-width:62ch;margin-bottom:.6rem}
 .edu-card .ul{font-size:.92rem}
 
-/* Skills across roles */
-.mx-wrap{overflow-x:auto;background:#fff;border:1px solid var(--rule);border-radius:10px;box-shadow:0 2px 10px rgba(15,17,23,.04)}
-.mx{width:100%;min-width:660px;border-collapse:collapse;font-size:.9rem}
-.mx th,.mx td{padding:.7rem .5rem;border-bottom:1px solid var(--rule);text-align:center;vertical-align:middle}
-.mx tbody tr:last-child>*{border-bottom:0}
-.mx thead th{font-size:.8rem;font-weight:600;vertical-align:bottom;border-bottom:2px solid var(--g);padding-top:1rem}
-.mx thead a{display:block;color:var(--ink);text-decoration:none}
-.mx thead a:hover,.mx thead a:focus-visible{color:var(--g)}
-.mx thead .yr{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:400;color:var(--g);margin-bottom:.1rem}
-.mx tbody th,.mx thead td{position:sticky;left:0;z-index:1;background:#fff;text-align:left;padding-left:1.25rem;font-weight:500;color:var(--ink);white-space:nowrap}
-.mx tbody tr:hover>*{background:var(--paper)}
-.mx .on{display:inline-block;width:14px;height:14px;border-radius:50%;background:var(--g);vertical-align:middle}
-.mx .off{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--rule);vertical-align:middle}
+/* Collapsible role details keep the timeline short */
+.tl-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;margin-bottom:2rem;padding-bottom:1rem;border-bottom:1px solid var(--rule)}
+html:not(.js) .tl-toggle{display:none}
+.tl-toggle{padding:.5rem 1.1rem;font-size:.85rem}
+.card .sum{border-bottom:0;padding-bottom:0;margin-bottom:1rem}
+.more{border-top:1px solid var(--rule);padding-top:.9rem}
+.more>summary{display:inline-flex;align-items:center;gap:.5rem;cursor:pointer;list-style:none;font-size:.9rem;font-weight:500;color:var(--accent-dark)}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary::after{content:'';width:.5rem;height:.5rem;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s var(--ease)}
+.more[open]>summary::after{transform:rotate(-135deg) translateY(-1px)}
+.more>summary:hover{color:var(--ink)}
+.more .close-t,.more[open] .open-t{display:none}
+.more[open] .close-t{display:inline}
+.more[open]>summary{margin-bottom:1.25rem}
+
+/* Skills heatmap: five core skills against six roles */
+.hm-panel{background:#fff;border:1px solid var(--rule);border-radius:14px;box-shadow:0 2px 10px rgba(15,17,23,.04),0 30px 60px -40px rgba(15,17,23,.25);padding:clamp(1rem,2.5vw,1.75rem)}
+.hm-scroll{overflow-x:auto;overflow-y:hidden;padding:4px}
+.hm-t{width:100%;min-width:720px;table-layout:fixed;border-collapse:separate;border-spacing:8px}
+.hm-t thead th{font-size:.8rem;font-weight:600;text-align:center;vertical-align:bottom;padding:0 0 .5rem}
+.hm-t thead a{display:block;color:var(--ink);text-decoration:none;line-height:1.3}
+.hm-t thead a:hover,.hm-t thead a:focus-visible{color:var(--g)}
+.hm-t thead .yr{display:block;font-family:var(--serif);font-size:1.1rem;font-weight:400;color:var(--g)}
+.hm-t thead th::after{content:'';display:block;height:3px;border-radius:2px;background:var(--g);margin-top:.5rem}
+.hm-t tbody th,.hm-t thead td:first-child{width:15rem}
+.hm-t tbody th{text-align:left;font-weight:400;padding:.4rem 1rem .4rem 0;position:sticky;left:0;background:#fff;z-index:1}
+.hm-t .sk{display:block;font-family:var(--serif);font-size:1.15rem;color:var(--ink);line-height:1.2}
+.hm-t .why{display:block;font-size:.8rem;color:var(--muted);line-height:1.4;margin-top:.2rem}
+.hm-t .cnt{display:inline-block;margin-top:.4rem;font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-dark)}
+.hm-t td{padding:0}
+.hm{display:block;width:100%;height:64px;border-radius:10px;transition:transform .2s var(--ease)}
+.hm2{background:var(--g)}
+.hm1{background:color-mix(in srgb,var(--g) 28%,#fff)}
+.hm0{background:var(--paper);border:1px dashed var(--rule)}
+.hm-t td:hover .hm:not(.hm0){transform:scale(1.04)}
+.hm-key{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;margin:1rem 0 0 .5rem;font-size:.8rem;color:var(--muted)}
+.hm-key>span{display:inline-flex;align-items:center;gap:.5rem}
+.hm-key .hm{width:22px;height:14px;border-radius:4px;--g:var(--ink)}
