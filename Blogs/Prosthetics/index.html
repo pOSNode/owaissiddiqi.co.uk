@@ -10,22 +10,83 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
 <link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
 <link rel="icon" href="/img/icon.png" type="image/png">
-<title>The Prosthetic Arm: A Brief Look At The Physics</title>
+<title>The Prosthetic Arm: A Brief Look At The Physics – Owais Siddiqi</title>
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/Prosthetics/">
 <meta name="author" content="Owais Siddiqi">
-<meta name="description" content="The human arm's movement can be quantified mathematically in terms of forces, this can be transferred into a prosthetic arm and thus resemble a working arm. This post touches briefly at the physics behind the movement of our arms and the physics that goes behind the production of a artificial, bionic one">
+<meta name="description" content="The physics of arm movement, and how the forces in a human arm can be modelled to build a working prosthetic, bionic arm.">
 <link rel="stylesheet" href="/css/post.css?v=079d8b97">
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js" integrity="sha384-Wuix6BuhrWbjDBs24bXrjf4ZQ5aFeFWBuKkFekO2t8xFU0iNaLQfp2K6/1Nxveei" crossorigin="anonymous"></script>
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
 <meta property="og:title" content="The Prosthetic Arm: A Brief Look At The Physics">
-<meta property="og:description" content="The human arm&#x27;s movement can be quantified mathematically in terms of forces, this can be transferred into a prosthetic arm and thus resemble a working arm. This post touches briefly at the physics behind the movement of our arms and the physics that goes behind the production of a artificial, bionic one">
+<meta property="og:description" content="The physics of arm movement, and how the forces in a human arm can be modelled to build a working prosthetic, bionic arm.">
 <meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/Prosthetics/">
 <meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "The Prosthetic Arm: A Brief Look At The Physics",
+   "description": "The physics of arm movement, and how the forces in a human arm can be modelled to build a working prosthetic, bionic arm.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/Prosthetics/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/Prosthetics/",
+   "datePublished": "2021-02-02T16:26:46Z",
+   "dateModified": "2026-12-07T23:37:06+03:00",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -104,7 +165,7 @@
               </h2>
               
               <figure class="figure float-end text-center">
-                <img loading="lazy" decoding="async" src="../../img/Amputee.png" class="figure-img img-fluid" alt="Shoulder disarticulation and forequarter amputation" title="Shoulder disarticulation and forequarter amputation">
+                <img width="241" height="396" loading="lazy" decoding="async" src="../../img/Amputee.png" class="figure-img img-fluid" alt="Shoulder disarticulation and forequarter amputation" title="Shoulder disarticulation and forequarter amputation">
                 <figcaption class="figure-caption"><em><strong style="padding-left: 10px;">Figure 1: </strong><a
                   href="https://www.ottobock.co.uk/prosthetics/info-for-amputees/information-for-upper-limb-amputees-and-their-families/" target="_blank" rel="noopener noreferrer">Removal of the upper arm and forearm</a></em></figcaption>
               </figure>
@@ -113,7 +174,7 @@
       <p>In the following diagram, we know Newton’s 3rd law, where for every force being applied, there is an opposite
         and equal force (A reaction force), to find the force required to lift the object. We want to find the force required to lift this object.</p>
         <figure class="figure justify-center">
-          <img loading="lazy" decoding="async" src="../../img/FBD.png" class="figure-img img-fluid" alt="Free Body Diagram of an Arm" title="Free Body Diagram of an Arm">
+          <img width="724" height="299" loading="lazy" decoding="async" src="../../img/FBD.png" class="figure-img img-fluid" alt="Free Body Diagram of an Arm" title="Free Body Diagram of an Arm">
           <figcaption class="figure-caption text-center"><em><strong>Figure 2: </strong>Free
             Body Diagram of an Arm</em></figcaption>
         </figure>

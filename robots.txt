@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://owaissiddiqi.co.uk/sitemap.xml
