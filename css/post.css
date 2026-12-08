@@ -107,3 +107,5 @@
 .pn-track{position:relative}
 .post-nav.pn-ready{padding-left:1.5rem;padding-right:1.5rem}
 @media(min-width:768px){.post-nav.pn-ready{padding-left:2.5rem;padding-right:2.5rem}}
+.pn-list .page-link time{margin-left:.45rem;font-size:.78em;font-weight:400;opacity:.7}
+.post-nav:not(.pn-ready) .page-link time{display:none}
