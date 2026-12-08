@@ -14,7 +14,7 @@
 <meta name="author" content="Owais Siddiqi">
 <meta name="description" content="A plain-English guide to liquid biopsy: ctDNA and circulating tumour cells, why CTCs are so rare and varied, how they are captured, and the data challenges.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/LiquidBiopsy/">
-<link rel="stylesheet" href="/css/post.css?v=df669e9f">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -163,11 +163,21 @@
         <p>A liquid biopsy looks for traces of a cancer in a body fluid, almost always a blood sample, instead of in the tumour itself <sup>[1]</sup>. A blood test is quick, low-risk and can be repeated as often as needed. In principle it can show how a cancer is changing over time, whether a treatment is working, and whether the cancer has come back after surgery, long before it shows up on a scan.</p>
         <p>I have spent most of this year working on the computational side of liquid biopsy, so this post is my attempt at the explainer I wish I had read at the start.</p>
 
+        <figure class="figure text-center d-block">
+          <img width="960" height="695" loading="lazy" decoding="async" src="../../img/figures/tissue-vs-liquid-biopsy.webp" class="figure-img img-fluid post-fig" alt="Side-by-side comparison of the strengths and limits of liquid and tissue biopsies">
+          <figcaption class="figure-caption"><em><strong>Figure 1:</strong> Liquid biopsy and tissue biopsy compared</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:Comparison_of_traditional_tissue_biopsy_and_liquid_biopsy.webp" target="_blank" rel="noopener noreferrer">Saife N. Lone and Sabah Nisar</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
+
         <h2 id="blood">What a tumour leaves in the blood</h2>
         <h3 id="ctdna">Circulating tumour DNA</h3>
         <p>As cells die, they release short fragments of their DNA into the blood. Most of this cell-free DNA comes from healthy cells, but in people with cancer a small fraction comes from the tumour. This is circulating tumour DNA (ctDNA). Sequencing it can reveal the tumour's mutations, and the amount can track how much cancer is present <sup>[2]</sup>.</p>
         <h3 id="ctc">Circulating tumour cells</h3>
         <p>Circulating tumour cells (CTCs) are whole, intact cancer cells that have broken away from a tumour and entered the bloodstream. They are thought to be the seeds of metastasis, the spread of cancer to other organs. They were first described in 1869 by Thomas Ashworth, who noticed cells in the blood of a patient that looked like the patient's tumour cells <sup>[3]</sup>. Because they are complete cells, they carry DNA, RNA and proteins, so they can show not just which mutations a cancer has, but which genes it is actually using.</p>
+        <figure class="figure text-center d-block">
+          <img width="720" height="680" loading="lazy" decoding="async" src="../../img/figures/circulating-tumour-cells.png" class="figure-img img-fluid post-fig" alt="Illustration of tumour cells leaving a primary tumour and travelling in the bloodstream">
+          <figcaption class="figure-caption"><em><strong>Figure 2:</strong> Circulating tumour cells breaking away from a tumour and entering the blood</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:Circulating_tumor_cells_-_en.png" target="_blank" rel="noopener noreferrer">Fabi Fuu 76</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
+
         <h3 id="ev">Extracellular vesicles</h3>
         <p>Cells also release tiny membrane-wrapped packages called extracellular vesicles, which carry proteins and RNA from the cell that made them. They are a promising third source of tumour material, though they are earlier in development than ctDNA and CTCs.</p>
 

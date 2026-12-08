@@ -14,7 +14,7 @@
 <meta name="author" content="Owais Siddiqi">
 <meta name="description" content="The quality checks to run on RNA-seq data before differential expression: read quality, mapping, coverage, sample clustering, batch effects and sample swaps.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/RNAseqQC/">
-<link rel="stylesheet" href="/css/post.css?v=df669e9f">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -169,6 +169,11 @@
           <li><strong>Count</strong> the reads per gene, giving a table of genes against samples.</li>
         </ol>
         <p>That final count table is what statistical tools such as DESeq2 and edgeR use to find genes that differ between conditions, for example treated against untreated <sup>[2]</sup>.</p>
+
+        <figure class="figure text-center d-block">
+          <img width="960" height="757" loading="lazy" decoding="async" src="../../img/figures/rnaseq-workflow.png" class="figure-img img-fluid post-fig" alt="Diagram of RNA-seq: RNA is extracted, converted to cDNA, sequenced, and the reads mapped back to genes and counted">
+          <figcaption class="figure-caption"><em><strong>Figure 1:</strong> How RNA-seq works, from RNA in the cell to reads counted against genes</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:Summary_of_RNA-Seq.svg" target="_blank" rel="noopener noreferrer">Thomas Shafee</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
 
         <h2 id="why">Why quality control comes first</h2>
         <p>The count table at the end looks clean and precise. It is easy to forget how many steps sit behind it, and that a problem at any one of them can leave a mark on the final numbers. RNA can degrade before it is extracted. A library can be over-amplified. Samples can be mislabelled. A sequencing run can have a bad patch.</p>

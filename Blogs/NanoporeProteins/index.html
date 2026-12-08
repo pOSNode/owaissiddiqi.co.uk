@@ -14,7 +14,7 @@
 <meta name="author" content="Owais Siddiqi">
 <meta name="description" content="Why reading proteins is harder than reading DNA, how nanopores work, the research progress towards single-molecule protein sequencing, and why it matters.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/NanoporeProteins/">
-<link rel="stylesheet" href="/css/post.css?v=df669e9f">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -150,6 +150,11 @@
         <p>Proteins do most of the work in our bodies. They carry oxygen in the blood, digest food, fight infection, send signals between cells and build the structures that hold cells together. Each protein is a long chain made from 20 different building blocks called amino acids. The order of those amino acids, the protein's sequence, decides how the chain folds up into a 3D shape, and the shape decides what the protein does.</p>
         <p>The instructions for building proteins are written in our DNA. A gene is copied into messenger RNA, and the RNA is read to assemble the protein. But knowing the DNA does not tell you everything about the proteins. One gene can give rise to several different versions of a protein, and proteins are often chemically changed after they are made, by having small groups such as phosphates or sugars attached. These different forms, sometimes called proteoforms, can behave very differently <sup>[1]</sup>.</p>
 
+        <figure class="figure text-center d-block">
+          <img width="515" height="900" loading="lazy" decoding="async" src="../../img/figures/protein-structure-levels.png" class="figure-img img-fluid post-fig" alt="The four levels of protein structure: amino acid chain, helices and sheets, the folded chain, and multiple chains together">
+          <figcaption class="figure-caption"><em><strong>Figure 1:</strong> The four levels of protein structure, from the amino acid sequence to the folded, assembled protein</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:Main_protein_structure_levels_en.svg" target="_blank" rel="noopener noreferrer">LadyofHats</a>, Public domain, via Wikimedia Commons</em></figcaption>
+        </figure>
+
         <h2 id="gap">The gap between DNA and proteins</h2>
         <p>Over the last twenty years, reading DNA has gone from a vast international project to a routine lab test. Proteins have not had that revolution yet. That matters, because many of the differences that matter in disease are in the proteins themselves: which ones are present, how much of each, and how they have been modified.</p>
         <p>A new set of methods aims to read proteins one molecule at a time <sup>[2]</sup>. One of the most promising uses nanopores, and it is the area I now work in. This post covers the public research only, and the views are my own.</p>
@@ -165,6 +170,11 @@
         <h2 id="nanopore">What a nanopore does</h2>
         <p>A nanopore is a hole a few billionths of a metre wide, often made from a protein, set in a thin membrane. A voltage across the membrane drives a small electrical current of ions through the hole. When a molecule passes through, it partly blocks the current, and the pattern of that blockage depends on which part of the molecule is inside the pore at that moment.</p>
         <p>The idea of reading molecules this way dates back to experiments in the 1990s, which showed that single strands of DNA and RNA could be driven through a protein pore and detected one at a time <sup>[4]</sup>. Decades of work turned that into commercial nanopore DNA sequencing, where each short stretch of bases gives a recognisable change in current, and software turns the signal back into a sequence.</p>
+
+        <figure class="figure text-center d-block">
+          <img width="960" height="540" loading="lazy" decoding="async" src="../../img/figures/nanopore-sequencing.png" class="figure-img img-fluid post-fig" alt="Diagram of a DNA strand passing through a nanopore in a membrane while the current is measured">
+          <figcaption class="figure-caption"><em><strong>Figure 2:</strong> How nanopore DNA sequencing works: a strand passing through the pore changes the electrical current</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:202001_nanopore_sequencing.svg" target="_blank" rel="noopener noreferrer">DataBase Center for Life Science (DBCLS)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
 
         <em><ins>Table 1:</ins></em> Reading DNA and proteins with nanopores | Source: <em>own summary, based on [2], [5], [6]</em>
         <div class="table-responsive">

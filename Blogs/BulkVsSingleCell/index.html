@@ -14,7 +14,7 @@
 <meta name="author" content="Owais Siddiqi">
 <meta name="description" content="How to choose between bulk and single-cell RNA-seq: what each measures, when each is the right call, the hidden costs of single-cell, and options in between.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/BulkVsSingleCell/">
-<link rel="stylesheet" href="/css/post.css?v=df669e9f">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -158,6 +158,11 @@
         <h2 id="how">How single-cell RNA-seq works</h2>
         <p>Most single-cell experiments today use droplets. A tissue is broken down into a suspension of individual cells, which flow through a microfluidic chip together with tiny beads. Each droplet ideally captures one cell and one bead. Every bead carries a unique barcode, so all the RNA from one cell is tagged with the same barcode before the droplets are broken and everything is sequenced together <sup>[2]</sup><sup>[3]</sup>. Afterwards, the barcodes are used to sort the reads back into their cells.</p>
         <p>This lets one experiment measure thousands to tens of thousands of cells. The trade-off is depth: each cell gives far fewer reads than a bulk sample, so only a fraction of each cell's genes are detected.</p>
+
+        <figure class="figure text-center d-block">
+          <img width="960" height="679" loading="lazy" decoding="async" src="../../img/figures/single-cell-workflow.jpg" class="figure-img img-fluid post-fig" alt="Diagram of a single-cell RNA-seq workflow from tissue dissociation to cell type identification">
+          <figcaption class="figure-caption"><em><strong>Figure 1:</strong> A single-cell RNA-seq workflow, from dissociating a tissue to identifying cell types</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:Single_cell_RNA-Seq_workflow.pdf" target="_blank" rel="noopener noreferrer">Yijyechern</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
 
         <h2 id="compare">Side by side</h2>
         <em><ins>Table 1:</ins></em> Bulk and single-cell RNA-seq compared | Source: <em>own summary, based on [1], [4]</em>

@@ -14,7 +14,7 @@
 <meta name="author" content="Owais Siddiqi">
 <meta name="description" content="When machine learning earns its place in biology, why a simple baseline often wins on omics data, and how to avoid leakage and batch confounding.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/MLBiology/">
-<link rel="stylesheet" href="/css/post.css?v=df669e9f">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -158,6 +158,11 @@
         <h2 id="shape">The shape of biological data</h2>
         <p>Machine learning is everywhere in biology right now, and some of it is remarkable. But a lot of biological datasets have an awkward shape for it. A typical gene expression study might measure 20,000 genes in 100 patients. That is 200 features for every example, the opposite of the millions of examples that image and language models are trained on.</p>
         <p>With that many features and so few samples, a flexible model can always find a pattern that separates the groups perfectly, even in random noise. It will look excellent on the data it was trained on and fail on anything new. This is called overfitting, and it is the single biggest risk in biological machine learning <sup>[1]</sup>.</p>
+        <figure class="figure text-center d-block">
+          <img width="960" height="960" loading="lazy" decoding="async" src="../../img/figures/overfitting.png" class="figure-img img-fluid post-fig" alt="Two groups of points separated by a smooth line and by a wiggly line that fits every point">
+          <figcaption class="figure-caption"><em><strong>Figure 1:</strong> Overfitting: the smooth boundary generalises, while the wiggly one fits the noise in the training data</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:Overfitting.svg" target="_blank" rel="noopener noreferrer">Chabacano</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
+
         <p>That does not mean machine learning is the wrong tool. It means the first question is not "which model?" but "what would a simple approach get me?"</p>
 
         <h2 id="baseline">Always start with a baseline</h2>
@@ -199,6 +204,11 @@
 
         <h2 id="validate">Measuring performance honestly</h2>
         <p>How you score a model matters as much as how you train it.</p>
+        <figure class="figure text-center d-block">
+          <img width="960" height="475" loading="lazy" decoding="async" src="../../img/figures/kfold-cv.png" class="figure-img img-fluid post-fig" alt="Diagram of k-fold cross-validation, where each fold takes a turn as the test set">
+          <figcaption class="figure-caption"><em><strong>Figure 2:</strong> K-fold cross-validation: each part of the data takes a turn as the test set</em> | Source: <em><a href="https://commons.wikimedia.org/wiki/File:K-fold_cross_validation_EN.svg" target="_blank" rel="noopener noreferrer">Gufosowa</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>, via Wikimedia Commons</em></figcaption>
+        </figure>
+
         <ul>
           <li><strong>Keep a final test set locked away</strong> until the very end, and use it once.</li>
           <li><strong>Choose metrics that suit the problem.</strong> When one class is rare, such as a disease that affects 5% of samples, accuracy is misleading: a model that always says "healthy" is 95% accurate. Precision-recall curves are more informative than ROC curves for imbalanced data <sup>[5]</sup>.</li>
