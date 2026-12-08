@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-label="A pipeline of five connected steps, each with a tick">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1329"/><stop offset="1" stop-color="#080c1b"/></linearGradient>
+    <radialGradient id="glow" cx=".25" cy=".2" r=".6"><stop offset="0" stop-color="#6c63ff" stop-opacity=".35"/><stop offset="1" stop-color="#6c63ff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg)"/>
+  <rect width="800" height="600" fill="url(#glow)"/>
+  <g font-family="Inter, Arial, sans-serif" font-size="20" font-weight="600" fill="#f6f2e9">
+    <path d="M140 300 H660" stroke="#aeb3c9" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round" fill="none"/>
+    <g>
+      <rect x="80" y="250" width="120" height="100" rx="14" fill="#151b2e" stroke="#44AA99" stroke-width="3"/>
+      <text x="140" y="306" text-anchor="middle">FASTQ</text>
+      <circle cx="196" cy="254" r="16" fill="#44AA99"/><path d="M188 254l6 6 10-12" stroke="#0d1329" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="260" y="250" width="120" height="100" rx="14" fill="#151b2e" stroke="#88CCEE" stroke-width="3"/>
+      <text x="320" y="306" text-anchor="middle">QC</text>
+      <circle cx="376" cy="254" r="16" fill="#88CCEE"/><path d="M368 254l6 6 10-12" stroke="#0d1329" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="440" y="250" width="120" height="100" rx="14" fill="#151b2e" stroke="#DDCC77" stroke-width="3"/>
+      <text x="500" y="306" text-anchor="middle">Align</text>
+      <circle cx="556" cy="254" r="16" fill="#DDCC77"/><path d="M548 254l6 6 10-12" stroke="#0d1329" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <g>
+      <rect x="620" y="250" width="120" height="100" rx="14" fill="#151b2e" stroke="#CC6677" stroke-width="3"/>
+      <text x="680" y="306" text-anchor="middle">Results</text>
+      <circle cx="736" cy="254" r="16" fill="#CC6677"/><path d="M728 254l6 6 10-12" stroke="#0d1329" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <text x="80" y="150" font-family="Georgia, serif" font-size="46" fill="#f6f2e9">Reproducible?</text>
+  <text x="80" y="460" font-family="Inter, Arial, sans-serif" font-size="22" fill="#aeb3c9">10 checks for a bioinformatics pipeline</text>
+</svg>

@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>Is Your Bioinformatics Pipeline Reproducible? A 10-Point Checklist – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="Ten practical checks that make a bioinformatics pipeline give the same answer every time: versions, references, workflow managers, testing, QC and provenance.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/Pipelines/">
+<link rel="stylesheet" href="/css/post.css?v=b96f6703">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="Is Your Bioinformatics Pipeline Reproducible? A 10-Point Checklist">
+<meta property="og:description" content="Ten practical checks that make a bioinformatics pipeline give the same answer every time: versions, references, workflow managers, testing, QC and provenance.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/Pipelines/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Is Your Bioinformatics Pipeline Reproducible? A 10-Point Checklist",
+   "description": "Ten practical checks that make a bioinformatics pipeline give the same answer every time: versions, references, workflow managers, testing, QC and provenance.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/Pipelines/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/Pipelines/",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">Is Your Bioinformatics Pipeline Reproducible?</h1>
+    <p class="lead-ed rv" style="--d:.12s">A 10-point checklist for pipelines that work every time, not just once</p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#why">Why reproducibility matters</a></li>
+          <li><a href="#checklist">The checklist</a>
+            <ul>
+              <li><a href="#c1">Pin every tool version</a></li>
+              <li><a href="#c2">Pin your reference data</a></li>
+              <li><a href="#c3">Use a workflow manager</a></li>
+              <li><a href="#c4">Keep parameters out of the code</a></li>
+              <li><a href="#c5">Set and record random seeds</a></li>
+              <li><a href="#c6">Test on a small dataset, automatically</a></li>
+              <li><a href="#c7">Check quality at every stage</a></li>
+              <li><a href="#c8">Record provenance without thinking about it</a></li>
+              <li><a href="#c9">Treat raw data as read-only</a></li>
+              <li><a href="#c10">Write down how to run it</a></li>
+            </ul></li>
+          <li><a href="#test">The one-question test</a></li>
+          <li><a href="#refs">Further reading</a></li>
+        </ol>
+
+        <h2 id="why">Why reproducibility matters</h2>
+        <p>Most analysis pipelines start life as a set of scripts that worked on one person's laptop on one afternoon. That is fine for exploring an idea. It becomes a problem the moment someone else needs to rerun it, a reviewer asks how a figure was made, or the same analysis has to run on the next batch of samples.</p>
+        <p>A reproducible pipeline gives the same answer when it is run again: on new hardware, by a different person, months later. In sequencing work that matters more than in most fields, because small changes add up. A different version of an aligner, a newer genome annotation or an unrecorded filter can shift gene counts enough to change which genes come out as significant.</p>
+        <p>The checklist below is what I look at when I build or review a pipeline. None of it is exotic. Most of it takes an afternoon to set up and saves weeks later.</p>
+
+        <h2 id="checklist">The checklist</h2>
+
+        <h3 id="c1">1. Pin every tool version</h3>
+        <p>"Installed STAR" is not a version. Run each step inside a container (Docker, or Apptainer on a shared cluster) or a locked conda environment, so every tool and library is fixed. When you use containers, refer to them by their digest (<code>image@sha256:…</code>) rather than a tag like <code>latest</code>, because a tag can be moved to point at a different image.</p>
+
+        <h3 id="c2">2. Pin your reference data</h3>
+        <p>The genome build and annotation release are part of the method. Record exactly which ones you used, such as GRCh38 with a specific GENCODE release, and store a checksum for each file. Two people both "using GRCh38" with different annotation releases can get different gene counts from the same reads.</p>
+
+        <h3 id="c3">3. Use a workflow manager</h3>
+        <p>A folder of shell scripts run in the right order by memory is fragile. A workflow manager such as Nextflow or Snakemake describes every step and how they connect, runs them in the right order, restarts from where a failed run stopped, and moves between a laptop, a cluster and the cloud with a change of configuration rather than code. If you use Nextflow, the community-built nf-core pipelines are a good place to start or to borrow structure from <sup>[1]</sup><sup>[2]</sup>.</p>
+
+        <h3 id="c4">4. Keep parameters out of the code</h3>
+        <p>Thresholds, sample sheets and file paths belong in a configuration file, not hard-coded in scripts. Save the exact configuration used for every run next to its results. When someone asks why a gene was filtered out, the answer should be in a file, not in someone's memory.</p>
+
+        <h3 id="c5">5. Set and record random seeds</h3>
+        <p>Many steps are random unless told otherwise: UMAP layouts, Leiden or Louvain clustering, subsampling, and almost every machine learning model. Set a seed for each one and record it. Otherwise two runs on identical data can produce different clusters, and nobody can tell whether a change in the results is real.</p>
+
+        <h3 id="c6">6. Test on a small dataset, automatically</h3>
+        <p>Keep a tiny test dataset, a few thousand reads, that runs through the whole pipeline in minutes. Run it automatically on every change with a continuous integration service such as GitHub Actions. For Nextflow, nf-test lets you check each step's outputs <sup>[3]</sup>. This catches the change that quietly breaks step seven before it reaches real samples.</p>
+
+        <h3 id="c7">7. Check quality at every stage</h3>
+        <p>Quality control is not a single report at the end. Check read quality after trimming, alignment or mapping rates after alignment, and library complexity and sample correlation before statistics. Collect it all into one report with a tool like MultiQC, and set thresholds that stop the run, or flag the sample loudly, when something falls outside them.</p>
+
+        <h3 id="c8">8. Record provenance without thinking about it</h3>
+        <p>Every set of results should be traceable back to the exact code, tools and inputs that made it. Record the pipeline's git commit and every tool's version automatically on each run. Nextflow can write an execution report, a trace of every task and a timeline with three command-line flags <sup>[1]</sup>. If recording this depends on someone remembering, it will not happen.</p>
+
+        <h3 id="c9">9. Treat raw data as read-only</h3>
+        <p>Keep raw sequencing files somewhere the pipeline can read but not change, with checksums so you can prove they are untouched. Keep intermediate files and results in separate folders. And keep gene tables out of spreadsheet software when you can: Excel's automatic conversion of names like SEPT2 and MARCH1 into dates has been found in roughly a fifth of papers with gene lists in their supplementary files <sup>[4]</sup>.</p>
+
+        <h3 id="c10">10. Write down how to run it</h3>
+        <p>A short README should let a new person run the test dataset with one command. It should say what the inputs are, what the outputs mean, and roughly how much memory and time a real run needs. If you cannot write that page, the pipeline is not finished.</p>
+
+        <h2 id="test">The one-question test</h2>
+        <p>Here is the quickest check of all. Could a colleague clone your repository onto a new machine, run one command, and get the same numbers you reported? If the honest answer is "probably not", start with items 1, 2 and 8. They fix most of the problem.</p>
+        <p>Reproducibility is not about perfection. It is about making your results something other people can trust and build on, and that includes you in six months' time <sup>[5]</sup>.</p>
+
+        <aside class="post-cta" aria-label="Pipeline reviews">
+          <p class="post-cta-k">Want a second pair of eyes?</p>
+          <p>I review bioinformatics pipelines for reproducibility, quality control and maintainability, and help teams put these checks in place.</p>
+          <a class="btn-ink" href="/Work/">Work with me</a>
+        </aside>
+
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">Further reading</h2>
+        <p>[1] Nextflow documentation. [online] <a href="https://www.nextflow.io/docs/latest/" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[2] nf-core: community-curated bioinformatics pipelines and guidelines. [online] <a href="https://nf-co.re/docs/guidelines" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[3] nf-test: a testing framework for Nextflow pipelines. [online] <a href="https://www.nf-test.com/" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[4] Ziemann, M., Eren, Y. and El-Osta, A. (2016). Gene name errors are widespread in the scientific literature. <em>Genome Biology</em>, 17, 177. Available at: https://doi.org/10.1186/s13059-016-1044-7</p>
+        <p>[5] Sandve, G.K. et al. (2013). Ten simple rules for reproducible computational research. <em>PLOS Computational Biology</em>, 9(10), e1003285. Available at: https://doi.org/10.1371/journal.pcbi.1003285</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/" aria-label="Previous post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">PBT</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">AI</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vax</a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">Pipelines</span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/" aria-label="Next post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js"></script>
+</body>
+</html>

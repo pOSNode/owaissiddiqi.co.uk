@@ -201,3 +201,9 @@ html:not(.js) .sk-view+.sk-view{margin-top:2rem}
 .co-link:hover,.co-link:focus-visible{color:inherit;background-size:100% 1px}
 .co-link .ext{display:inline-block;margin-left:.3rem;font-family:var(--sans);font-size:.55em;color:var(--muted);vertical-align:.35em;transition:transform .2s var(--ease)}
 .co-link:hover .ext{transform:translate(2px,-2px);color:var(--gt,var(--ink))}
+.rd circle.part{fill:var(--card-bg,#faf8f3);stroke-width:1.6}
+.rd text.mid{fill:var(--muted)}
+.rd-key{line-height:1.9}
+.rk{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:.35rem;vertical-align:0;border:1.6px solid var(--ink)}
+.rk-core{background:var(--ink)}
+.rk-part{background:transparent}
