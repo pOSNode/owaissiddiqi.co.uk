@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>RNA-seq Quality Control: What to Check Before You Trust Your Results – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="The quality checks to run on RNA-seq data before differential expression: read quality, mapping, coverage, sample clustering, batch effects and sample swaps.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/RNAseqQC/">
+<link rel="stylesheet" href="/css/post.css?v=3452d6e4">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="RNA-seq Quality Control: What to Check Before You Trust Your Results">
+<meta property="og:description" content="The quality checks to run on RNA-seq data before differential expression: read quality, mapping, coverage, sample clustering, batch effects and sample swaps.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/RNAseqQC/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "RNA-seq Quality Control: What to Check Before You Trust Your Results",
+   "description": "The quality checks to run on RNA-seq data before differential expression: read quality, mapping, coverage, sample clustering, batch effects and sample swaps.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/RNAseqQC/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/RNAseqQC/",
+   "datePublished": "2024-11-14",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">RNA-seq Quality Control</h1>
+    <p class="lead-ed rv" style="--d:.12s">A practical guide to the checks that matter</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2024-11-14">14 November 2024</time></p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#what">What is RNA-seq?</a></li>
+          <li><a href="#why">Why quality control comes first</a></li>
+          <li><a href="#raw">Stage 1: the raw reads</a>
+            <ul>
+              <li><a href="#r-quality">Base quality and adapters</a></li>
+              <li><a href="#r-depth">Read depth</a></li>
+              <li><a href="#r-dup">Duplication and library complexity</a></li>
+              <li><a href="#r-gc">GC content and overrepresented sequences</a></li>
+            </ul></li>
+          <li><a href="#mapped">Stage 2: after mapping</a>
+            <ul>
+              <li><a href="#m-rate">Mapping rate</a></li>
+              <li><a href="#m-where">Where the reads land</a></li>
+              <li><a href="#m-cov">Gene body coverage and RNA integrity</a></li>
+              <li><a href="#m-strand">Strandedness</a></li>
+            </ul></li>
+          <li><a href="#samples">Stage 3: across samples</a>
+            <ul>
+              <li><a href="#s-pca">Do the samples cluster sensibly?</a></li>
+              <li><a href="#s-batch">Batch effects</a></li>
+              <li><a href="#s-swap">Sample swaps</a></li>
+            </ul></li>
+          <li><a href="#table">A QC cheat sheet</a></li>
+          <li><a href="#fail">What to do when a sample fails</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#refs">References</a></li>
+        </ol>
+
+        <h2 id="what">What is RNA-seq?</h2>
+        <p>Every cell in your body carries the same DNA, but each cell only uses part of it. A liver cell switches on liver genes, an immune cell switches on immune genes. When a gene is switched on, the cell copies it into messenger RNA (mRNA), which is then used to build proteins. Measuring how much mRNA there is for each gene tells you which genes a sample is using, and how strongly. This is called gene expression.</p>
+        <p>RNA sequencing, or RNA-seq, is the standard way to measure gene expression across the whole genome at once <sup>[1]</sup>. In outline:</p>
+        <ol>
+          <li><strong>Extract the RNA</strong> from the sample, such as a piece of tissue or a group of cells.</li>
+          <li><strong>Select the RNA you want</strong>, usually mRNA, and remove the ribosomal RNA (rRNA) that makes up most of what is in a cell.</li>
+          <li><strong>Build a library</strong>: convert the RNA into DNA, cut it into short fragments and attach adapter sequences so the sequencer can read them.</li>
+          <li><strong>Sequence</strong> the fragments, producing millions of short "reads" per sample.</li>
+          <li><strong>Map</strong> the reads back to a reference genome or transcriptome to find out which gene each one came from.</li>
+          <li><strong>Count</strong> the reads per gene, giving a table of genes against samples.</li>
+        </ol>
+        <p>That final count table is what statistical tools such as DESeq2 and edgeR use to find genes that differ between conditions, for example treated against untreated <sup>[2]</sup>.</p>
+
+        <h2 id="why">Why quality control comes first</h2>
+        <p>The count table at the end looks clean and precise. It is easy to forget how many steps sit behind it, and that a problem at any one of them can leave a mark on the final numbers. RNA can degrade before it is extracted. A library can be over-amplified. Samples can be mislabelled. A sequencing run can have a bad patch.</p>
+        <p>Differential expression tools assume that the counts mostly reflect biology. If one sample has badly degraded RNA, or two samples were swapped, the statistics will still produce a list of "significant" genes. The software has no way of knowing something went wrong. Quality control (QC) is how you find out whether that list means anything before you spend weeks interpreting it <sup>[1]</sup>.</p>
+        <p>I find it helps to think of QC in three stages: the raw reads, the reads after mapping, and the samples compared with each other.</p>
+
+        <h2 id="raw">Stage 1: the raw reads</h2>
+        <h3 id="r-quality">Base quality and adapters</h3>
+        <p>Every base in every read comes with a quality score, called a Phred score, that estimates how likely it is to be wrong. A score of 30 means a 1 in 1,000 chance of error. Tools such as FastQC and fastp plot these scores along the length of the reads <sup>[3]</sup><sup>[4]</sup>. Quality usually drops gently towards the end of each read, which is normal. A sudden drop, or poor quality across the whole read, points to a problem with the sequencing run.</p>
+        <p>The same tools show how much adapter sequence is left in the reads. If the original RNA fragment was shorter than the read length, the sequencer reads straight through into the adapter. These bases do not belong to any gene and should be trimmed off before mapping.</p>
+
+        <h3 id="r-depth">Read depth</h3>
+        <p>Check that every sample has a similar number of reads. One sample with far fewer reads than the rest will have noisier counts, especially for genes expressed at low levels. Normalisation corrects for differences in depth, but it cannot add information that was never sequenced.</p>
+
+        <h3 id="r-dup">Duplication and library complexity</h3>
+        <p>In DNA sequencing, duplicate reads are usually a sign of over-amplification and are removed. RNA-seq is different. A highly expressed gene genuinely produces many identical fragments, so some duplication is expected and duplicates are normally kept <sup>[5]</sup>. What should worry you is very high duplication across the board, including in moderately expressed genes. That suggests a low-input library that was amplified too much, leaving only a small number of unique molecules being counted again and again.</p>
+
+        <h3 id="r-gc">GC content and overrepresented sequences</h3>
+        <p>The proportion of G and C bases in the reads should form a smooth curve that looks similar across samples. A second peak, or a curve shifted far from the others, can mean contamination from another organism or a large amount of a single sequence. FastQC also lists sequences that appear far more often than expected. Ribosomal RNA, adapters or a single very abundant transcript often turn up here.</p>
+
+        <h2 id="mapped">Stage 2: after mapping</h2>
+        <h3 id="m-rate">Mapping rate</h3>
+        <p>The mapping rate is the percentage of reads that align to the reference. For a good human RNA-seq library, most reads should map; a review of best practices suggests around 70 to 90% <sup>[1]</sup>. A much lower rate can mean contamination, the wrong reference genome, or a lot of ribosomal RNA that was not removed. A sample that maps far worse than the others in the same experiment needs explaining.</p>
+
+        <h3 id="m-where">Where the reads land</h3>
+        <p>In a good library made from mRNA, most reads should fall in exons, the parts of genes that end up in the final mRNA. Many reads falling in introns, or in the spaces between genes, can mean DNA contamination or a lot of immature, unspliced RNA. Tools such as RSeQC and Qualimap report this breakdown.</p>
+
+        <h3 id="m-cov">Gene body coverage and RNA integrity</h3>
+        <p>Reads should be spread fairly evenly along each gene, from start to end. If they pile up at the 3′ end, the RNA was probably degraded before the library was made. Most mRNA preparations pull RNA out by its poly-A tail at the 3′ end, so when an RNA molecule breaks, only the 3′ piece is captured.</p>
+        <p>The lab usually measures RNA quality before sequencing as an RNA integrity number (RIN), from 1 for completely degraded to 10 for intact. The gene body coverage plot and the RIN should tell the same story. When they disagree, it is worth asking why.</p>
+
+        <h3 id="m-strand">Strandedness</h3>
+        <p>Most modern library kits keep track of which DNA strand each read came from. This matters because genes on opposite strands can overlap. The counting step needs to be told whether the library is stranded and in which direction. Get it wrong and a large share of the reads is thrown away or counted against the wrong gene. A quick check, using a tool that infers strandedness from a sample of mapped reads, saves a lot of confusion.</p>
+
+        <h2 id="samples">Stage 3: across samples</h2>
+        <h3 id="s-pca">Do the samples cluster sensibly?</h3>
+        <p>Two plots are worth more than any other in an RNA-seq analysis: a principal component analysis (PCA) plot and a sample-to-sample correlation heatmap <sup>[2]</sup>. Both summarise thousands of genes into a picture of how similar the samples are. Replicates of the same condition should sit close together. A sample that sits on its own, or groups with the wrong condition, needs explaining before you go any further.</p>
+
+        <h3 id="s-batch">Batch effects</h3>
+        <p>Samples processed on different days, by different people or on different sequencing runs often differ for technical reasons alone. These are called batch effects. Colour the PCA plot by batch as well as by condition. If the samples split by batch, the batch needs to be included in the statistical model. And if batch and condition line up perfectly, for example every treated sample sequenced in one run and every control in another, no statistical model can separate the two. That has to be avoided at the design stage.</p>
+
+        <h3 id="s-swap">Sample swaps</h3>
+        <p>Simple biological checks catch mislabelled samples. Genes on the Y chromosome, such as <em>RPS4Y1</em>, should only be expressed in male samples, while <em>XIST</em> is expressed mainly in female samples. If these do not match the sex recorded in the sample sheet, something has been swapped. In a mouse experiment, the same check works with <em>Xist</em> and mouse Y chromosome genes such as <em>Ddx3y</em> or <em>Kdm5d</em>.</p>
+        <p>MultiQC gathers the output of all of these tools, from every sample, into a single report <sup>[6]</sup>. Looking down one column of a MultiQC report is often the fastest way to spot the odd one out.</p>
+
+        <h2 id="table">A QC cheat sheet</h2>
+        <em><ins>Table 1:</ins></em> The main RNA-seq quality checks | Source: <em>own summary, based on [1], [3], [6]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th>Check</th><th>Typical tool</th><th>What good looks like</th><th>A warning sign</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Base quality</td><td>FastQC, fastp</td><td>Most bases Q30 or above</td><td>Poor quality along the whole read</td></tr>
+              <tr><td>Adapter content</td><td>FastQC, fastp</td><td>Little or none after trimming</td><td>Adapters remaining after trimming</td></tr>
+              <tr><td>Read depth</td><td>FastQC, MultiQC</td><td>Similar across samples</td><td>One sample far below the rest</td></tr>
+              <tr><td>Mapping rate</td><td>STAR, HISAT2, Salmon</td><td>Most reads map (roughly 70–90%)</td><td>A sample far lower than the others</td></tr>
+              <tr><td>Read distribution</td><td>RSeQC, Qualimap</td><td>Mostly exonic</td><td>Many intronic or intergenic reads</td></tr>
+              <tr><td>Gene body coverage</td><td>RSeQC, Qualimap</td><td>Even along the gene</td><td>Strong 3′ pile-up</td></tr>
+              <tr><td>Sample clustering</td><td>DESeq2, edgeR</td><td>Replicates group together</td><td>A sample on its own or with the wrong group</td></tr>
+              <tr><td>Sex check</td><td>Gene counts</td><td>Matches the sample sheet</td><td><em>XIST</em> and Y genes in the same sample, or a mismatch</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="fail">What to do when a sample fails</h2>
+        <p>A sample that fails one check is not automatically thrown out. Some questions to ask first:</p>
+        <ul>
+          <li><strong>How far off is it?</strong> A sample just below the others is very different from one that is clearly broken.</li>
+          <li><strong>Is there a known cause?</strong> A low RIN, a library that failed in the lab, or a note in the lab book makes the decision easier.</li>
+          <li><strong>Does it affect the question?</strong> A slightly lower mapping rate may not matter, while a sample swap always does.</li>
+        </ul>
+        <p>Then make a decision, write down the reason, and apply the same rule to every sample. Removing samples because they spoil the result you hoped to see is the one thing to avoid.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>How many reads do I need per sample?</h4>
+        <p>It depends on the question. Published studies range from as few as five million mapped reads for well-expressed genes to around 100 million for detailed transcript-level work <sup>[1]</sup>. For a typical differential expression study, 10 to 30 million reads per sample is a common starting point.</p>
+        <h4>How many replicates do I need?</h4>
+        <p>More than most people plan for. Three biological replicates per condition is a common minimum, but a large study testing this directly recommended at least six, rising to at least twelve to catch genes with small changes in expression <sup>[7]</sup>. Extra replicates usually help more than extra sequencing depth.</p>
+        <h4>Should I remove duplicate reads?</h4>
+        <p>Usually not. In standard RNA-seq most duplicates come from genuinely highly expressed genes, and removing them can distort the counts <sup>[5]</sup>. The exception is when the library includes unique molecular identifiers (UMIs), which let you tell true duplicates from PCR copies.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>None of these checks takes long once it is part of the pipeline, and together they turn a count table you hope is right into one you can defend. Most problems show up clearly if you look: in the quality plots, the mapping report, or a sample sitting in the wrong place on a PCA plot.</p>
+        <p>This year I have spent a lot of time on the processing side of sequencing data, building pipelines that take raw reads all the way to results. The biggest lesson has been that the analysis at the end is only as good as the checks at the start. It is far cheaper to find a problem in a QC report than after the results have been shared.</p>
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">References</h2>
+        <p>[1] Conesa, A. et al. (2016). A survey of best practices for RNA-seq data analysis. <em>Genome Biology</em>, 17, 13. Available at: https://doi.org/10.1186/s13059-016-0881-8</p>
+        <p>[2] Love, M.I., Huber, W. and Anders, S. (2014). Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2. <em>Genome Biology</em>, 15, 550. Available at: https://doi.org/10.1186/s13059-014-0550-8</p>
+        <p>[3] Andrews, S. FastQC: a quality control tool for high throughput sequence data. Babraham Bioinformatics. [online] <a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[4] Chen, S. et al. (2018). fastp: an ultra-fast all-in-one FASTQ preprocessor. <em>Bioinformatics</em>, 34(17), i884–i890. Available at: https://doi.org/10.1093/bioinformatics/bty560</p>
+        <p>[5] Parekh, S. et al. (2016). The impact of amplification on differential expression analyses by RNA-seq. <em>Scientific Reports</em>, 6, 25533. Available at: https://doi.org/10.1038/srep25533</p>
+        <p>[6] Ewels, P. et al. (2016). MultiQC: summarize analysis results for multiple tools and samples in a single report. <em>Bioinformatics</em>, 32(19), 3047–3048. Available at: https://doi.org/10.1093/bioinformatics/btw354</p>
+        <p>[7] Schurch, N.J. et al. (2016). How many biological replicates are needed in an RNA-seq experiment and which differential expression tool should you use? <em>RNA</em>, 22(6), 839–851. Available at: https://doi.org/10.1261/rna.053959.115</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/" aria-label="Previous post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">PBT</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">AI</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">RNA-seq QC</span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/">ML in Biology</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/">Liquid Biopsy</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs SC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/NanoporeProteins/">Nanopores</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Pipelines/">Pipelines</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/" aria-label="Next post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
+</body>
+</html>

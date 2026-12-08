@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>Protein Sequencing Is Coming: What Nanopores Could Do for Proteins – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="Why reading proteins is harder than reading DNA, how nanopores work, the research progress towards single-molecule protein sequencing, and why it matters.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/NanoporeProteins/">
+<link rel="stylesheet" href="/css/post.css?v=3452d6e4">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="Protein Sequencing Is Coming: What Nanopores Could Do for Proteins">
+<meta property="og:description" content="Why reading proteins is harder than reading DNA, how nanopores work, the research progress towards single-molecule protein sequencing, and why it matters.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/NanoporeProteins/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Protein Sequencing Is Coming: What Nanopores Could Do for Proteins",
+   "description": "Why reading proteins is harder than reading DNA, how nanopores work, the research progress towards single-molecule protein sequencing, and why it matters.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/NanoporeProteins/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/NanoporeProteins/",
+   "datePublished": "2026-11-03",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">Protein Sequencing Is Coming</h1>
+    <p class="lead-ed rv" style="--d:.12s">Reading proteins one molecule at a time</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2026-11-03">3 November 2026</time></p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#proteins">What are proteins, and why do they matter?</a></li>
+          <li><a href="#gap">The gap between DNA and proteins</a></li>
+          <li><a href="#today">How proteins are read today</a>
+            <ul>
+              <li><a href="#ms">Mass spectrometry</a></li>
+              <li><a href="#edman">Edman degradation</a></li>
+              <li><a href="#affinity">Antibody-based tests</a></li>
+            </ul></li>
+          <li><a href="#nanopore">What a nanopore does</a></li>
+          <li><a href="#hard">Why proteins are harder than DNA</a></li>
+          <li><a href="#progress">The progress so far</a></li>
+          <li><a href="#data">The data side</a></li>
+          <li><a href="#matter">Why it would matter</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#refs">References</a></li>
+        </ol>
+
+        <h2 id="proteins">What are proteins, and why do they matter?</h2>
+        <p>Proteins do most of the work in our bodies. They carry oxygen in the blood, digest food, fight infection, send signals between cells and build the structures that hold cells together. Each protein is a long chain made from 20 different building blocks called amino acids. The order of those amino acids, the protein's sequence, decides how the chain folds up into a 3D shape, and the shape decides what the protein does.</p>
+        <p>The instructions for building proteins are written in our DNA. A gene is copied into messenger RNA, and the RNA is read to assemble the protein. But knowing the DNA does not tell you everything about the proteins. One gene can give rise to several different versions of a protein, and proteins are often chemically changed after they are made, by having small groups such as phosphates or sugars attached. These different forms, sometimes called proteoforms, can behave very differently <sup>[1]</sup>.</p>
+
+        <h2 id="gap">The gap between DNA and proteins</h2>
+        <p>Over the last twenty years, reading DNA has gone from a vast international project to a routine lab test. Proteins have not had that revolution yet. That matters, because many of the differences that matter in disease are in the proteins themselves: which ones are present, how much of each, and how they have been modified.</p>
+        <p>A new set of methods aims to read proteins one molecule at a time <sup>[2]</sup>. One of the most promising uses nanopores, and it is the area I now work in. This post covers the public research only, and the views are my own.</p>
+
+        <h2 id="today">How proteins are read today</h2>
+        <h3 id="ms">Mass spectrometry</h3>
+        <p>The workhorse of protein science is mass spectrometry. Proteins are cut into short pieces, the pieces are given an electric charge, and their mass is measured very precisely. Software then matches those masses against databases of known sequences <sup>[3]</sup>. It is powerful and can measure thousands of proteins at once, but it works on large numbers of molecules together, finds rare proteins hard to detect, and can miss variants and modifications it is not looking for.</p>
+        <h3 id="edman">Edman degradation</h3>
+        <p>The oldest method, developed in the 1950s, chemically removes one amino acid at a time from the end of a protein and identifies each one in turn. It reads the sequence directly, but it is slow, needs a lot of purified protein, and only reads short stretches.</p>
+        <h3 id="affinity">Antibody-based tests</h3>
+        <p>Many clinical tests use antibodies or similar molecules that stick to one specific protein. They are sensitive and widely used, but each test only detects the proteins it was designed for, so they cannot discover anything new.</p>
+
+        <h2 id="nanopore">What a nanopore does</h2>
+        <p>A nanopore is a hole a few billionths of a metre wide, often made from a protein, set in a thin membrane. A voltage across the membrane drives a small electrical current of ions through the hole. When a molecule passes through, it partly blocks the current, and the pattern of that blockage depends on which part of the molecule is inside the pore at that moment.</p>
+        <p>The idea of reading molecules this way dates back to experiments in the 1990s, which showed that single strands of DNA and RNA could be driven through a protein pore and detected one at a time <sup>[4]</sup>. Decades of work turned that into commercial nanopore DNA sequencing, where each short stretch of bases gives a recognisable change in current, and software turns the signal back into a sequence.</p>
+
+        <em><ins>Table 1:</ins></em> Reading DNA and proteins with nanopores | Source: <em>own summary, based on [2], [5], [6]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th></th><th>DNA</th><th>Proteins</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Building blocks</td><td>4 bases</td><td>20 amino acids, plus modifications</td></tr>
+              <tr><td>Shape</td><td>A long, flexible strand</td><td>Folded into a compact 3D structure</td></tr>
+              <tr><td>Electric charge</td><td>Evenly negative along the strand</td><td>Varies along the chain</td></tr>
+              <tr><td>Can it be copied first?</td><td>Yes, millions of times</td><td>No</td></tr>
+              <tr><td>Status</td><td>Commercial sequencing</td><td>Research, with rapid progress</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="hard">Why proteins are harder than DNA</h2>
+        <ul>
+          <li><strong>Twenty building blocks, not four.</strong> With twenty amino acids, plus all their chemical modifications, there are far more signals to tell apart. Some amino acids are very similar in size and shape.</li>
+          <li><strong>Proteins fold.</strong> A protein is a tightly folded structure. It has to be unfolded and threaded through the pore as a straight chain.</li>
+          <li><strong>No simple push.</strong> DNA carries an even negative charge, so a voltage pulls it through steadily. Amino acids carry different charges, positive, negative or none, so a protein does not move through a pore so neatly.</li>
+          <li><strong>No copying.</strong> DNA can be copied millions of times before reading, so errors can be averaged out. Proteins cannot be copied, so every single molecule counts.</li>
+        </ul>
+
+        <h2 id="progress">The progress so far</h2>
+        <p>Researchers have been making real progress on each of these problems.</p>
+        <ul>
+          <li><strong>Telling amino acids apart.</strong> A study using an aerolysin nanopore showed that all twenty standard amino acids could be distinguished by their current signals, when each was attached to a short carrier molecule <sup>[5]</sup>.</li>
+          <li><strong>Reading again and again.</strong> Another group pulled a single peptide, a short protein chain, back and forth through a pore and read it many times over. Combining the repeated reads let them spot single amino acid changes <sup>[6]</sup>.</li>
+          <li><strong>Moving whole proteins.</strong> A third team engineered a pore whose internal charges create a flow of water through it. That flow carried full-length, unfolded proteins through the pore, even against the electrical pull <sup>[7]</sup>.</li>
+        </ul>
+        <p>None of these is a complete protein sequencer on its own, but together they show that the main barriers can be overcome.</p>
+
+        <h2 id="data">The data side</h2>
+        <p>From my side of the work, the most interesting part is the data. A nanopore produces a continuous electrical signal, sampled thousands of times a second. Turning that into confident statements about a protein means:</p>
+        <ul>
+          <li><strong>Finding events</strong>: working out exactly when a molecule entered and left the pore.</li>
+          <li><strong>Cleaning the signal</strong>: separating the real pattern from noise and drift.</li>
+          <li><strong>Recognising patterns</strong>: matching each stretch of signal to what was in the pore, which increasingly relies on statistics and machine learning.</li>
+        </ul>
+        <p>DNA nanopore sequencing went through the same journey, from early statistical models to the neural networks used today. Protein reading is at a much earlier point on that path, which makes it an exciting time to be working on it.</p>
+
+        <h2 id="matter">Why it would matter</h2>
+        <p>A practical single-molecule protein reader could:</p>
+        <ul>
+          <li>detect rare proteins that mass spectrometry misses;</li>
+          <li>show different versions of the same protein side by side, rather than averaging them;</li>
+          <li>read chemical modifications directly; and</li>
+          <li>run on a bench rather than in a specialist facility.</li>
+        </ul>
+        <p>That could change how diseases are diagnosed and how drugs, especially protein-based drugs such as antibodies, are developed and checked.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>Will nanopores replace mass spectrometry?</h4>
+        <p>Probably not soon, and maybe never entirely. Mass spectrometry is mature and measures thousands of proteins at once. Single-molecule methods are more likely to complement it, for example by reading rare proteins or variants that are hard to see in bulk.</p>
+        <h4>Is this the same as nanopore DNA sequencing?</h4>
+        <p>The principle is the same: a molecule passes through a pore and changes the current. But proteins need different pores, different ways of moving them through, and different software to interpret the signal.</p>
+        <h4>When will it be available?</h4>
+        <p>Several research groups and companies are working on it. The early uses are likely to be in research labs, such as checking protein products and studying modifications, before anything reaches the clinic.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>Reading DNA became routine because of decades of steady progress in chemistry, engineering and computing. Proteins are harder in almost every way, but the past few years have shown that the main barriers can be overcome one by one. If single-molecule protein sequencing follows the same path as DNA, the next decade could be very exciting.</p>
+        <p>Moving into this field after a couple of years working with sequencing data has been a reminder of how similar the problems are underneath: noisy signals, very little ground truth, and the need for careful quality control at every step.</p>
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">References</h2>
+        <p>[1] Smith, L.M. and Kelleher, N.L. (2013). Proteoform: a single term describing protein complexity. <em>Nature Methods</em>, 10, 186–187. Available at: https://doi.org/10.1038/nmeth.2369</p>
+        <p>[2] Alfaro, J.A. et al. (2021). The emerging landscape of single-molecule protein sequencing technologies. <em>Nature Methods</em>, 18, 604–617. Available at: https://doi.org/10.1038/s41592-021-01143-1</p>
+        <p>[3] Aebersold, R. and Mann, M. (2016). Mass-spectrometric exploration of proteome structure and function. <em>Nature</em>, 537, 347–355. Available at: https://doi.org/10.1038/nature19949</p>
+        <p>[4] Kasianowicz, J.J. et al. (1996). Characterization of individual polynucleotide molecules using a membrane channel. <em>Proceedings of the National Academy of Sciences</em>, 93(24), 13770–13773. Available at: https://doi.org/10.1073/pnas.93.24.13770</p>
+        <p>[5] Ouldali, H. et al. (2020). Electrical recognition of the twenty proteinogenic amino acids using an aerolysin nanopore. <em>Nature Biotechnology</em>, 38, 176–181. Available at: https://doi.org/10.1038/s41587-019-0345-2</p>
+        <p>[6] Brinkerhoff, H. et al. (2021). Multiple rereads of single proteins at single–amino acid resolution using nanopores. <em>Science</em>, 374(6574), 1509–1513. Available at: https://doi.org/10.1126/science.abl4381</p>
+        <p>[7] Sauciuc, A. et al. (2024). Translocation of linearized full-length proteins through an engineered nanopore under opposing electrophoretic force. <em>Nature Biotechnology</em>, 42, 1275–1281. Available at: https://doi.org/10.1038/s41587-023-01954-x</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/" aria-label="Previous post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">PBT</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">AI</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/">RNA-seq QC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/">ML in Biology</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/">Liquid Biopsy</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs SC</a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">Nanopores</span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Pipelines/">Pipelines</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/" aria-label="Next post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
+</body>
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>What Is Liquid Biopsy, and Why Are Circulating Tumour Cells So Hard to Work With? – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="A plain-English guide to liquid biopsy: ctDNA and circulating tumour cells, why CTCs are so rare and varied, how they are captured, and the data challenges.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/LiquidBiopsy/">
+<link rel="stylesheet" href="/css/post.css?v=3452d6e4">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="What Is Liquid Biopsy, and Why Are Circulating Tumour Cells So Hard to Work With?">
+<meta property="og:description" content="A plain-English guide to liquid biopsy: ctDNA and circulating tumour cells, why CTCs are so rare and varied, how they are captured, and the data challenges.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/LiquidBiopsy/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "What Is Liquid Biopsy, and Why Are Circulating Tumour Cells So Hard to Work With?",
+   "description": "A plain-English guide to liquid biopsy: ctDNA and circulating tumour cells, why CTCs are so rare and varied, how they are captured, and the data challenges.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/LiquidBiopsy/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/LiquidBiopsy/",
+   "datePublished": "2025-09-17",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">What Is Liquid Biopsy, and Why Are Circulating Tumour Cells So Hard to Work With?</h1>
+    <p class="lead-ed rv" style="--d:.12s">Reading a cancer from a blood sample</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2025-09-17">17 September 2025</time></p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#biopsy">What is a biopsy, and what are its limits?</a></li>
+          <li><a href="#liquid">What is a liquid biopsy?</a></li>
+          <li><a href="#blood">What a tumour leaves in the blood</a>
+            <ul>
+              <li><a href="#ctdna">Circulating tumour DNA</a></li>
+              <li><a href="#ctc">Circulating tumour cells</a></li>
+              <li><a href="#ev">Extracellular vesicles</a></li>
+            </ul></li>
+          <li><a href="#rare">Why CTCs are so hard to work with</a></li>
+          <li><a href="#capture">How CTCs are captured</a>
+            <ul>
+              <li><a href="#marker">Marker-based capture</a></li>
+              <li><a href="#physical">Capture by physical properties</a></li>
+            </ul></li>
+          <li><a href="#use">What CTCs can tell us</a></li>
+          <li><a href="#data">The data problem</a></li>
+          <li><a href="#clinic">Where it is used today</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#refs">References</a></li>
+        </ol>
+
+        <h2 id="biopsy">What is a biopsy, and what are its limits?</h2>
+        <p>When doctors suspect cancer, the most reliable way to confirm it is a biopsy: removing a small piece of the suspected tumour, usually with a needle or during surgery, and examining it under a microscope. Biopsies can also be sequenced to find the mutations driving a cancer, which increasingly decides which treatment a patient receives.</p>
+        <p>But tissue biopsies have real limits:</p>
+        <ul>
+          <li><strong>They are invasive.</strong> Some tumours, such as those deep in the lung or brain, are risky or impossible to reach.</li>
+          <li><strong>They are a snapshot.</strong> A cancer changes over time, especially under treatment, but a patient cannot have repeated biopsies every few weeks.</li>
+          <li><strong>They sample one spot.</strong> Different parts of a tumour, and different tumours in the same patient, can carry different mutations. A single needle may miss them.</li>
+        </ul>
+
+        <h2 id="liquid">What is a liquid biopsy?</h2>
+        <p>A liquid biopsy looks for traces of a cancer in a body fluid, almost always a blood sample, instead of in the tumour itself <sup>[1]</sup>. A blood test is quick, low-risk and can be repeated as often as needed. In principle it can show how a cancer is changing over time, whether a treatment is working, and whether the cancer has come back after surgery, long before it shows up on a scan.</p>
+        <p>I have spent most of this year working on the computational side of liquid biopsy, so this post is my attempt at the explainer I wish I had read at the start.</p>
+
+        <h2 id="blood">What a tumour leaves in the blood</h2>
+        <h3 id="ctdna">Circulating tumour DNA</h3>
+        <p>As cells die, they release short fragments of their DNA into the blood. Most of this cell-free DNA comes from healthy cells, but in people with cancer a small fraction comes from the tumour. This is circulating tumour DNA (ctDNA). Sequencing it can reveal the tumour's mutations, and the amount can track how much cancer is present <sup>[2]</sup>.</p>
+        <h3 id="ctc">Circulating tumour cells</h3>
+        <p>Circulating tumour cells (CTCs) are whole, intact cancer cells that have broken away from a tumour and entered the bloodstream. They are thought to be the seeds of metastasis, the spread of cancer to other organs. They were first described in 1869 by Thomas Ashworth, who noticed cells in the blood of a patient that looked like the patient's tumour cells <sup>[3]</sup>. Because they are complete cells, they carry DNA, RNA and proteins, so they can show not just which mutations a cancer has, but which genes it is actually using.</p>
+        <h3 id="ev">Extracellular vesicles</h3>
+        <p>Cells also release tiny membrane-wrapped packages called extracellular vesicles, which carry proteins and RNA from the cell that made them. They are a promising third source of tumour material, though they are earlier in development than ctDNA and CTCs.</p>
+
+        <em><ins>Table 1:</ins></em> ctDNA and CTCs compared | Source: <em>own summary, based on [1], [2], [3]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th></th><th>Circulating tumour DNA</th><th>Circulating tumour cells</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>What it is</td><td>Short DNA fragments from dying tumour cells</td><td>Whole, living tumour cells</td></tr>
+              <tr><td>What you can measure</td><td>Mutations, copy number, methylation</td><td>DNA, RNA, proteins, cell counts, cell shape</td></tr>
+              <tr><td>Main strength</td><td>Sensitive, well-developed tests</td><td>Shows which genes the cancer is using</td></tr>
+              <tr><td>Main challenge</td><td>Tiny fraction of total DNA in early disease</td><td>Extremely rare and varied cells</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="rare">Why CTCs are so hard to work with</h2>
+        <p>The first challenge is how rare they are. A millilitre of blood holds billions of red blood cells and millions of white blood cells, but in a patient with metastatic cancer there may be only a handful of CTCs, and often none at all <sup>[3]</sup>. Finding them is like looking for a few specific people in the population of a large country.</p>
+        <p>The second is that they are varied. Many cancers start in epithelial cells, which line organs and carry recognisable surface markers. As some cancer cells spread, they change into a more mobile, mesenchymal state and lose some of those markers. A method that only looks for one type will miss the others.</p>
+        <p>The third is that they do not last long. CTCs are cleared from the blood quickly, with an estimated half-life of only 1 to 2.4 hours <sup>[4]</sup>, and they are fragile once outside the body. Samples need to be processed carefully and quickly.</p>
+
+        <h2 id="capture">How CTCs are captured</h2>
+        <h3 id="marker">Marker-based capture</h3>
+        <p>The most established approach uses antibodies that grab cells carrying a particular surface protein, usually EpCAM, which epithelial cells tend to have. CellSearch, the first CTC system cleared by the US Food and Drug Administration (FDA) in 2004, works this way <sup>[3]</sup>. Its weakness follows from its strength: cells that have lost EpCAM, such as those that have become mesenchymal, slip through.</p>
+        <h3 id="physical">Capture by physical properties</h3>
+        <p>Other methods separate cells by their physical properties instead. Many CTCs are larger than most blood cells, so a narrowing channel or filter can hold them back while smaller blood cells pass through. Size is not a perfect guide, though, because some CTCs are small and some white blood cells are large. A related approach removes the white blood cells instead, leaving everything else behind. These methods can capture cells regardless of their surface markers, at the cost of more contaminating white cells in the final sample.</p>
+
+        <h2 id="use">What CTCs can tell us</h2>
+        <ul>
+          <li><strong>How many there are.</strong> In metastatic breast cancer, patients with five or more CTCs in 7.5 mL of blood had shorter survival than those with fewer <sup>[5]</sup>. Counting CTCs can therefore help predict outcome.</li>
+          <li><strong>What they are made of.</strong> CTCs can be stained for proteins that predict response to specific treatments, or sequenced to read their mutations and gene activity.</li>
+          <li><strong>How they change.</strong> Because blood can be taken repeatedly, CTCs can be compared before, during and after treatment.</li>
+        </ul>
+
+        <h2 id="data">The data problem</h2>
+        <p>This is the part I know best. Even after capture, a sample might contain a few dozen CTCs mixed with white blood cells that got through. That creates real problems for analysis.</p>
+        <ul>
+          <li><strong>Very little RNA.</strong> A few cells give a tiny amount of starting material. Libraries need heavy amplification, which adds noise and duplicate reads.</li>
+          <li><strong>Background from white cells.</strong> Some of the signal comes from contaminating blood cells rather than the tumour. Separating the two is a key part of the analysis.</li>
+          <li><strong>Few reference standards.</strong> For new methods there is often no agreed "right answer" to compare against, so quality control has to be built carefully from spiked-in cells and repeated measurements.</li>
+        </ul>
+        <p>Standard RNA-seq pipelines are designed for plenty of starting material, so much of the work is adapting each step, from filtering genes to choosing a normalisation method, to cope with very low input.</p>
+
+        <h2 id="clinic">Where it is used today</h2>
+        <p>ctDNA testing is the most advanced. Blood tests that look for specific mutations are already used to guide treatment in some cancers, such as finding <em>EGFR</em> mutations in lung cancer when a tissue biopsy is not available <sup>[1]</sup>. Detecting cancer that remains after surgery, and screening for early cancers, are being studied in large trials.</p>
+        <p>CTC counts have shown prognostic value, particularly in metastatic breast, prostate and colorectal cancer <sup>[1]</sup>, but they are not yet a routine part of most patients' care. The bigger promise of CTCs is in what they contain, and that is where low-input sequencing is making the most difference.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>Can a blood test replace a tissue biopsy?</h4>
+        <p>Not yet in most cases. A tissue biopsy is still needed to diagnose most cancers. Liquid biopsies are mainly used alongside it, for example to track a cancer over time or when a tissue sample is not possible.</p>
+        <h4>Can a liquid biopsy find cancer early?</h4>
+        <p>This is one of the most active areas of research. Early cancers shed very little material into the blood, which makes it hard, and large studies are underway to find out how well screening tests work.</p>
+        <h4>Is ctDNA the same as a CTC?</h4>
+        <p>No. ctDNA is fragments of DNA floating freely in the blood. CTCs are whole cells. They come from the same tumour but give different kinds of information.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>Liquid biopsy is changing how cancer can be tracked: from occasional, invasive snapshots to a simple blood test that can be repeated over and over. ctDNA is leading the way in clinics, while CTCs offer something unique, whole living cells whose gene activity can be measured directly.</p>
+        <p>Working with these samples has taught me how much the analysis depends on the biology of the sample itself. When you have a few dozen cells instead of millions, every step, from QC to statistics, has to be rethought. It is a hard problem, but a rewarding one.</p>
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">References</h2>
+        <p>[1] Alix-Panabières, C. and Pantel, K. (2021). Liquid biopsy: from discovery to clinical application. <em>Cancer Discovery</em>, 11(4), 858–873. Available at: https://doi.org/10.1158/2159-8290.CD-20-1311</p>
+        <p>[2] Wan, J.C.M. et al. (2017). Liquid biopsies come of age: towards implementation of circulating tumour DNA. <em>Nature Reviews Cancer</em>, 17, 223–238. Available at: https://doi.org/10.1038/nrc.2017.7</p>
+        <p>[3] Alix-Panabières, C. and Pantel, K. (2014). Challenges in circulating tumour cell research. <em>Nature Reviews Cancer</em>, 14, 623–631. Available at: https://doi.org/10.1038/nrc3820</p>
+        <p>[4] Meng, S. et al. (2004). Circulating tumor cells in patients with breast cancer dormancy. <em>Clinical Cancer Research</em>, 10(24), 8152–8162. Available at: https://doi.org/10.1158/1078-0432.CCR-04-1110</p>
+        <p>[5] Cristofanilli, M. et al. (2004). Circulating tumor cells, disease progression, and survival in metastatic breast cancer. <em>New England Journal of Medicine</em>, 351, 781–791. Available at: https://doi.org/10.1056/NEJMoa040766</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/" aria-label="Previous post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">PBT</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">AI</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/">RNA-seq QC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/">ML in Biology</a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">Liquid Biopsy</span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs SC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/NanoporeProteins/">Nanopores</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Pipelines/">Pipelines</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/" aria-label="Next post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
+</body>
+</html>

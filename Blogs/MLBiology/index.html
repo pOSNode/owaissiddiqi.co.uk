@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>Machine Learning in Biology: When It Helps, and When a Simple Model Is Better – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="When machine learning earns its place in biology, why a simple baseline often wins on omics data, and how to avoid leakage and batch confounding.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/MLBiology/">
+<link rel="stylesheet" href="/css/post.css?v=3452d6e4">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="Machine Learning in Biology: When It Helps, and When a Simple Model Is Better">
+<meta property="og:description" content="When machine learning earns its place in biology, why a simple baseline often wins on omics data, and how to avoid leakage and batch confounding.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/MLBiology/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Machine Learning in Biology: When It Helps, and When a Simple Model Is Better",
+   "description": "When machine learning earns its place in biology, why a simple baseline often wins on omics data, and how to avoid leakage and batch confounding.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/MLBiology/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/MLBiology/",
+   "datePublished": "2025-05-21",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">Machine Learning in Biology</h1>
+    <p class="lead-ed rv" style="--d:.12s">Baselines, leakage and batch effects</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2025-05-21">21 May 2025</time></p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#what">What is machine learning?</a></li>
+          <li><a href="#shape">The shape of biological data</a></li>
+          <li><a href="#baseline">Always start with a baseline</a>
+            <ul>
+              <li><a href="#b-linear">Regularised linear models</a></li>
+              <li><a href="#b-trees">Tree-based models</a></li>
+              <li><a href="#b-deep">Deep learning</a></li>
+            </ul></li>
+          <li><a href="#leakage">The quiet killer: data leakage</a></li>
+          <li><a href="#batch">When the model learns the batch</a></li>
+          <li><a href="#validate">Measuring performance honestly</a></li>
+          <li><a href="#helps">Where machine learning really helps</a></li>
+          <li><a href="#explain">Explaining what a model learned</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#refs">References</a></li>
+        </ol>
+
+        <h2 id="what">What is machine learning?</h2>
+        <p>Machine learning is a way of building a model from examples rather than writing the rules by hand. You show the computer data where you already know the answer, and it learns the patterns that link the data to the answer. Then it uses those patterns on new data.</p>
+        <p>In biology there are two broad kinds:</p>
+        <ul>
+          <li><strong>Supervised learning</strong>: each example comes with a label, such as "tumour" or "healthy", and the model learns to predict that label. Most diagnostic and prognostic models work this way.</li>
+          <li><strong>Unsupervised learning</strong>: there are no labels, and the aim is to find structure, such as groups of similar samples or cells. Clustering cells in single-cell data is a common example.</li>
+        </ul>
+        <p>The things a model looks at are called <em>features</em>. In a gene expression study the features are usually genes, and each sample is one example.</p>
+
+        <h2 id="shape">The shape of biological data</h2>
+        <p>Machine learning is everywhere in biology right now, and some of it is remarkable. But a lot of biological datasets have an awkward shape for it. A typical gene expression study might measure 20,000 genes in 100 patients. That is 200 features for every example, the opposite of the millions of examples that image and language models are trained on.</p>
+        <p>With that many features and so few samples, a flexible model can always find a pattern that separates the groups perfectly, even in random noise. It will look excellent on the data it was trained on and fail on anything new. This is called overfitting, and it is the single biggest risk in biological machine learning <sup>[1]</sup>.</p>
+        <p>That does not mean machine learning is the wrong tool. It means the first question is not "which model?" but "what would a simple approach get me?"</p>
+
+        <h2 id="baseline">Always start with a baseline</h2>
+        <h3 id="b-linear">Regularised linear models</h3>
+        <p>Before training anything complex, fit something simple, such as a logistic regression. With thousands of features it needs regularisation, which penalises the model for relying on too many features or on any one feature too heavily. A lasso, for example, pushes most feature weights to exactly zero and keeps a short list of genes that matter.</p>
+        <p>These models are fast, hard to overfit when regularised, and easy to explain. They also hold up surprisingly well. A systematic review of clinical prediction models found that, in comparisons at low risk of bias, machine learning performed no better than logistic regression <sup>[2]</sup>. Those were clinical datasets with a few dozen predictors rather than thousands of genes, but the lesson carries over: a simple model is a fair test that complex ones often fail to pass.</p>
+        <h3 id="b-trees">Tree-based models</h3>
+        <p>Random forests and gradient boosting (for example XGBoost) build many decision trees and combine them. They handle non-linear patterns and interactions between features without much tuning. On a benchmark of medium-sized tabular datasets, around 10,000 samples each, tree-based models still beat deep learning <sup>[3]</sup>, and with the much smaller sample sizes common in biology, deep learning has even less to work with. They are a sensible second step after a linear baseline.</p>
+        <h3 id="b-deep">Deep learning</h3>
+        <p>Neural networks shine when there is a lot of data with a lot of structure, such as images or raw sequences. On a small table of gene expression values they rarely beat the simpler options, and they are much harder to check.</p>
+        <p>If a complex model clearly beats the baseline on data it has never seen, you have learned something real. If it does not, the simple model is usually the better choice.</p>
+
+        <em><ins>Table 1:</ins></em> Choosing a starting model | Source: <em>own summary, based on [1], [2], [3]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th>Model</th><th>Good for</th><th>Watch out for</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Regularised logistic regression (lasso, ridge, elastic net)</td><td>Small samples, many features, explainable results</td><td>Misses complex interactions</td></tr>
+              <tr><td>Random forest</td><td>Non-linear patterns, little tuning</td><td>Can still overfit with very few samples</td></tr>
+              <tr><td>Gradient boosting (XGBoost, LightGBM)</td><td>Strong performance on tabular data, ranking tasks</td><td>Many settings to tune; easy to leak information while tuning</td></tr>
+              <tr><td>Neural networks</td><td>Images, sequences, signals, very large datasets</td><td>Needs lots of data; hard to explain and check</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="leakage">The quiet killer: data leakage</h2>
+        <p>Leakage is when information from the test data sneaks into training, so the model looks better than it really is <sup>[4]</sup>. It is easy to do by accident, and in biology it usually happens in three ways.</p>
+        <ul>
+          <li><strong>Selecting features on all the data.</strong> Picking the "top 100 genes" using every sample, then testing with cross-validation, means the test samples helped choose the features. Feature selection, scaling and any other step that learns from the data must happen inside each training fold.</li>
+          <li><strong>Splitting the wrong thing.</strong> If one patient gives several samples, all of them must sit on the same side of the train-test split. Otherwise the model can learn to recognise the patient rather than the disease.</li>
+          <li><strong>Tuning on the test set.</strong> Choosing settings by how well they score on the test data quietly turns the test set into training data. Nested cross-validation keeps tuning and final testing apart.</li>
+        </ul>
+
+        <h2 id="batch">When the model learns the batch</h2>
+        <p>Imagine all the disease samples were collected at one hospital and sequenced in one batch, and all the controls at another hospital in a different batch. A model can reach near-perfect accuracy by learning the differences between batches, such as handling, storage or sequencing run, instead of the biology. It will then fail the moment it sees data from somewhere new.</p>
+        <p>Before training, check how the classes are spread across batches, sites and processing dates. If they line up, no model can untangle them, and the only fix is better study design. Whenever you can, test the final model on data from a different batch or site.</p>
+
+        <h2 id="validate">Measuring performance honestly</h2>
+        <p>How you score a model matters as much as how you train it.</p>
+        <ul>
+          <li><strong>Keep a final test set locked away</strong> until the very end, and use it once.</li>
+          <li><strong>Choose metrics that suit the problem.</strong> When one class is rare, such as a disease that affects 5% of samples, accuracy is misleading: a model that always says "healthy" is 95% accurate. Precision-recall curves are more informative than ROC curves for imbalanced data <sup>[5]</sup>.</li>
+          <li><strong>Report uncertainty.</strong> With 100 samples, a single accuracy figure can move by several percentage points between data splits. Repeated cross-validation shows how stable it is.</li>
+          <li><strong>Validate externally.</strong> The strongest evidence is a model that keeps working on a completely independent dataset.</li>
+        </ul>
+
+        <h2 id="helps">Where machine learning really helps</h2>
+        <p>Complex models earn their place when there is plenty of data and the useful features are hard to define by hand. Protein structure prediction is the standout example: AlphaFold learned from a very large set of known structures and changed the field <sup>[6]</sup>. Deep learning has also improved variant calling from sequencing reads, by learning directly from images of the aligned reads <sup>[7]</sup>.</p>
+        <p>Machine learning is also very useful for ranking rather than explaining, such as prioritising candidates for a lab to test next. A good ranking can save months of experiments, as long as it is validated honestly.</p>
+
+        <h2 id="explain">Explaining what a model learned</h2>
+        <p>In biology a prediction is rarely enough on its own. Scientists want to know which features drove it, both to trust the model and to learn something about the biology. Linear models answer this directly through their weights. For more complex models, methods such as SHAP estimate how much each feature contributed to each prediction <sup>[8]</sup>. If the most important features turn out to be technical, such as a gene that tracks RNA quality, that is often a sign the model has learned the batch rather than the biology.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>How many samples do I need?</h4>
+        <p>There is no fixed number. It depends on how strong the signal is and how many features you have. As a rough guide, if a simple regularised model cannot find a signal in your data, a complex one is unlikely to find a real one.</p>
+        <h4>Is deep learning ever right for omics data?</h4>
+        <p>Yes, when the dataset is large, such as hundreds of thousands of single cells, or when the input is raw sequence or image data. For a few hundred samples in a table, start simpler.</p>
+        <h4>What is a good accuracy?</h4>
+        <p>It depends entirely on the baseline. Always compare against the simplest sensible approach, including "always predict the most common class".</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>Machine learning is a powerful tool in biology, but the data usually has far more features than samples, and that makes it very easy to fool yourself. Start with a simple, regularised baseline, keep your test data truly separate, check for batch effects, and only keep the complex model if it clearly earns its place.</p>
+        <p>I have seen this in two projects. Last year I trained a gradient-boosted model to rank vaccine targets from sequencing data, and this year I have been preparing combined imaging and molecular data for classification. In both, the most useful hours went into checking for leakage and batch effects, not into tuning a model.</p>
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">References</h2>
+        <p>[1] Chicco, D. (2017). Ten quick tips for machine learning in computational biology. <em>BioData Mining</em>, 10, 35. Available at: https://doi.org/10.1186/s13040-017-0155-3</p>
+        <p>[2] Christodoulou, E. et al. (2019). A systematic review shows no performance benefit of machine learning over logistic regression for clinical prediction models. <em>Journal of Clinical Epidemiology</em>, 110, 12–22. Available at: https://doi.org/10.1016/j.jclinepi.2019.02.004</p>
+        <p>[3] Grinsztajn, L., Oyallon, E. and Varoquaux, G. (2022). Why do tree-based models still outperform deep learning on typical tabular data? <em>NeurIPS 2022 Datasets and Benchmarks Track</em>. Available at: https://arxiv.org/abs/2207.08815</p>
+        <p>[4] Kaufman, S. et al. (2012). Leakage in data mining: formulation, detection, and avoidance. <em>ACM Transactions on Knowledge Discovery from Data</em>, 6(4), 15. Available at: https://doi.org/10.1145/2382577.2382579</p>
+        <p>[5] Saito, T. and Rehmsmeier, M. (2015). The precision-recall plot is more informative than the ROC plot when evaluating binary classifiers on imbalanced datasets. <em>PLOS ONE</em>, 10(3), e0118432. Available at: https://doi.org/10.1371/journal.pone.0118432</p>
+        <p>[6] Jumper, J. et al. (2021). Highly accurate protein structure prediction with AlphaFold. <em>Nature</em>, 596, 583–589. Available at: https://doi.org/10.1038/s41586-021-03819-2</p>
+        <p>[7] Poplin, R. et al. (2018). A universal SNP and small-indel variant caller using deep neural networks. <em>Nature Biotechnology</em>, 36, 983–987. Available at: https://doi.org/10.1038/nbt.4235</p>
+        <p>[8] Lundberg, S.M. and Lee, S.-I. (2017). A unified approach to interpreting model predictions. <em>Advances in Neural Information Processing Systems 30</em>. Available at: https://arxiv.org/abs/1705.07874</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/" aria-label="Previous post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">PBT</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">AI</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/">RNA-seq QC</a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">ML in Biology</span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/">Liquid Biopsy</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs SC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/NanoporeProteins/">Nanopores</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Pipelines/">Pipelines</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/" aria-label="Next post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
+</body>
+</html>

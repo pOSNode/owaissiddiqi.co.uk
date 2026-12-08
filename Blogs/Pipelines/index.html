@@ -14,7 +14,7 @@
 <meta name="author" content="Owais Siddiqi">
 <meta name="description" content="Ten practical checks that make a bioinformatics pipeline give the same answer every time: versions, references, workflow managers, testing, QC and provenance.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/Pipelines/">
-<link rel="stylesheet" href="/css/post.css?v=b96f6703">
+<link rel="stylesheet" href="/css/post.css?v=3452d6e4">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -119,6 +119,7 @@
     <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
     <h1 id="post-title" class="rv" style="--d:.06s">Is Your Bioinformatics Pipeline Reproducible?</h1>
     <p class="lead-ed rv" style="--d:.12s">A 10-point checklist for pipelines that work every time, not just once</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2026-12-08">8 December 2026</time></p>
   </div>
 </section>
 
@@ -126,6 +127,7 @@
 <div class="wrap"><div class="post-body">
 <h2 id="contents">Contents</h2>
         <ol type="1">
+          <li><a href="#what">What is a bioinformatics pipeline?</a></li>
           <li><a href="#why">Why reproducibility matters</a></li>
           <li><a href="#checklist">The checklist</a>
             <ul>
@@ -140,9 +142,17 @@
               <li><a href="#c9">Treat raw data as read-only</a></li>
               <li><a href="#c10">Write down how to run it</a></li>
             </ul></li>
+          <li><a href="#starter">Starter pack: tools to get you there</a></li>
+          <li><a href="#summary">The checklist at a glance</a></li>
           <li><a href="#test">The one-question test</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
           <li><a href="#refs">Further reading</a></li>
         </ol>
+
+        <h2 id="what">What is a bioinformatics pipeline?</h2>
+        <p>A sequencing machine does not produce answers. It produces files of raw reads, often hundreds of millions of short sequences per run. Turning those into results takes a chain of steps: checking quality, trimming, aligning reads to a reference genome, counting or calling variants, and finally running statistics. Each step is a separate program, with its own settings, and the output of one becomes the input of the next.</p>
+        <p>A pipeline is that chain, written down so a computer can run it. At its simplest it is a script that calls each program in turn. At its best it is a tested, versioned piece of software that anyone on a team can run on new data with one command, and get results they can trust.</p>
 
         <h2 id="why">Why reproducibility matters</h2>
         <p>Most analysis pipelines start life as a set of scripts that worked on one person's laptop on one afternoon. That is fine for exploring an idea. It becomes a problem the moment someone else needs to rerun it, a reviewer asks how a figure was made, or the same analysis has to run on the next batch of samples.</p>
@@ -181,9 +191,78 @@
         <h3 id="c10">10. Write down how to run it</h3>
         <p>A short README should let a new person run the test dataset with one command. It should say what the inputs are, what the outputs mean, and roughly how much memory and time a real run needs. If you cannot write that page, the pipeline is not finished.</p>
 
+        <h2 id="summary">The checklist at a glance</h2>
+        <em><ins>Table 1:</ins></em> The ten checks, and why each one matters | Source: <em>own summary, based on [1], [2], [5]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th>#</th><th>Check</th><th>What it prevents</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>1</td><td>Pin every tool version</td><td>Results changing when software updates</td></tr>
+              <tr><td>2</td><td>Pin your reference data</td><td>Different gene counts from a different annotation</td></tr>
+              <tr><td>3</td><td>Use a workflow manager</td><td>Steps run in the wrong order, or not at all</td></tr>
+              <tr><td>4</td><td>Keep parameters out of the code</td><td>Not knowing which settings made a result</td></tr>
+              <tr><td>5</td><td>Set and record random seeds</td><td>Clusters and models that change on every run</td></tr>
+              <tr><td>6</td><td>Test on a small dataset</td><td>A change that silently breaks a later step</td></tr>
+              <tr><td>7</td><td>Check quality at every stage</td><td>Bad samples reaching the statistics</td></tr>
+              <tr><td>8</td><td>Record provenance automatically</td><td>Results nobody can trace back to their source</td></tr>
+              <tr><td>9</td><td>Treat raw data as read-only</td><td>Accidental edits to the original data</td></tr>
+              <tr><td>10</td><td>Write down how to run it</td><td>A pipeline only one person can use</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="starter">Starter pack: tools to get you there</h2>
+        <p>You do not need all of these. Pick one from each group and you have the core of a reproducible pipeline. Every one is free and open source or has a free tier.</p>
+        <div class="starter">
+          <div class="sp-card">
+            <h3>Workflow managers</h3>
+            <p>Run every step in order, resume failed runs, and move between laptop, cluster and cloud.</p>
+            <ul class="sp-tools"><li><a href="https://www.nextflow.io/" target="_blank" rel="noopener noreferrer">Nextflow<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://snakemake.github.io/" target="_blank" rel="noopener noreferrer">Snakemake<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://nf-co.re/" target="_blank" rel="noopener noreferrer">nf-core<span class="ext" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+          <div class="sp-card">
+            <h3>Containers and environments</h3>
+            <p>Freeze every tool and library version so the software never drifts.</p>
+            <ul class="sp-tools"><li><a href="https://www.docker.com/" target="_blank" rel="noopener noreferrer">Docker<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://apptainer.org/" target="_blank" rel="noopener noreferrer">Apptainer<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://bioconda.github.io/" target="_blank" rel="noopener noreferrer">Bioconda<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://biocontainers.pro/" target="_blank" rel="noopener noreferrer">BioContainers<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/conda-forge/miniforge" target="_blank" rel="noopener noreferrer">Miniforge<span class="ext" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+          <div class="sp-card">
+            <h3>Version control and testing</h3>
+            <p>Track every change and check the pipeline still works after each one.</p>
+            <ul class="sp-tools"><li><a href="https://git-scm.com/" target="_blank" rel="noopener noreferrer">Git<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/features/actions" target="_blank" rel="noopener noreferrer">GitHub Actions<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://www.nf-test.com/" target="_blank" rel="noopener noreferrer">nf-test<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://docs.pytest.org/" target="_blank" rel="noopener noreferrer">pytest<span class="ext" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+          <div class="sp-card">
+            <h3>Quality control and reporting</h3>
+            <p>Check data at every stage and collect it into one report.</p>
+            <ul class="sp-tools"><li><a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/" target="_blank" rel="noopener noreferrer">FastQC<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://github.com/OpenGene/fastp" target="_blank" rel="noopener noreferrer">fastp<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://multiqc.info/" target="_blank" rel="noopener noreferrer">MultiQC<span class="ext" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+          <div class="sp-card">
+            <h3>Reference data</h3>
+            <p>Versioned genomes and annotations you can name exactly.</p>
+            <ul class="sp-tools"><li><a href="https://www.gencodegenes.org/" target="_blank" rel="noopener noreferrer">GENCODE<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://www.ensembl.org/" target="_blank" rel="noopener noreferrer">Ensembl<span class="ext" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+          <div class="sp-card">
+            <h3>Code quality</h3>
+            <p>Keep scripts tidy and catch mistakes before they run.</p>
+            <ul class="sp-tools"><li><a href="https://docs.astral.sh/ruff/" target="_blank" rel="noopener noreferrer">Ruff<span class="ext" aria-hidden="true">↗</span></a></li><li><a href="https://pre-commit.com/" target="_blank" rel="noopener noreferrer">pre-commit<span class="ext" aria-hidden="true">↗</span></a></li></ul>
+          </div>
+        </div>
+
         <h2 id="test">The one-question test</h2>
         <p>Here is the quickest check of all. Could a colleague clone your repository onto a new machine, run one command, and get the same numbers you reported? If the honest answer is "probably not", start with items 1, 2 and 8. They fix most of the problem.</p>
         <p>Reproducibility is not about perfection. It is about making your results something other people can trust and build on, and that includes you in six months' time <sup>[5]</sup>.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>Should I use Nextflow or Snakemake?</h4>
+        <p>Both are excellent. Snakemake is written in Python and feels natural if your team already works in Python. Nextflow has a very large library of community pipelines through nf-core and strong support for clusters and the cloud. The right choice is usually whichever your team will actually maintain.</p>
+        <h4>Can I use containers on a shared cluster?</h4>
+        <p>Usually yes. Many clusters do not allow Docker for security reasons, but Apptainer (formerly Singularity) is built for shared systems and can run the same container images.</p>
+        <h4>How long does this take to set up?</h4>
+        <p>For an existing pipeline, pinning versions, adding a test dataset and recording provenance can often be done in a day or two. Moving a collection of scripts into a workflow manager takes longer, but it pays for itself the first time the pipeline is run on new data.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>A reproducible pipeline is not a luxury for large teams. It is what makes results trustworthy, reviewable and reusable, whether you are a single analyst or a whole department. Start small: pin your tool versions and reference data, record what ran, and add a test dataset. Each step makes the next one easier.</p>
+        <p>Over the past few years I have built pipelines for cancer genomics, rare tumour cells and nanopore data. The lesson has been the same every time: an hour spent making a pipeline reproducible saves days of untangling results later.</p>
 
         <aside class="post-cta" aria-label="Pipeline reviews">
           <p class="post-cta-k">Want a second pair of eyes?</p>
@@ -195,7 +274,7 @@
 
         <h2 id="refs">Further reading</h2>
         <p>[1] Nextflow documentation. [online] <a href="https://www.nextflow.io/docs/latest/" target="_blank" rel="noopener noreferrer">Available here</a></p>
-        <p>[2] nf-core: community-curated bioinformatics pipelines and guidelines. [online] <a href="https://nf-co.re/docs/guidelines" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[2] nf-core: community-curated bioinformatics pipelines and guidelines. [online] <a href="https://nf-co.re/docs" target="_blank" rel="noopener noreferrer">Available here</a></p>
         <p>[3] nf-test: a testing framework for Nextflow pipelines. [online] <a href="https://www.nf-test.com/" target="_blank" rel="noopener noreferrer">Available here</a></p>
         <p>[4] Ziemann, M., Eren, Y. and El-Osta, A. (2016). Gene name errors are widespread in the scientific literature. <em>Genome Biology</em>, 17, 177. Available at: https://doi.org/10.1186/s13059-016-1044-7</p>
         <p>[5] Sandve, G.K. et al. (2013). Ten simple rules for reproducible computational research. <em>PLOS Computational Biology</em>, 9(10), e1003285. Available at: https://doi.org/10.1371/journal.pcbi.1003285</p>
@@ -204,7 +283,6 @@
 <nav class="post-nav wrap" aria-label="Blog post navigation">
   <ul class="pagination">
     <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/" aria-label="Previous post">&laquo;</a></li>
-    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
     <li class="page-item"><a class="page-link" href="/Blogs/PBT/">PBT</a></li>
     <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB</a></li>
     <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID</a></li>
@@ -212,6 +290,12 @@
     <li class="page-item"><a class="page-link" href="/Blogs/AI/">AI</a></li>
     <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA</a></li>
     <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">Vax</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/">RNA-seq QC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/">ML in Biology</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/">Liquid Biopsy</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs SC</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/NanoporeProteins/">Nanopores</a></li>
     <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vax</a></li>
     <li class="page-item active" aria-current="page"><span class="page-link">Pipelines</span></li>
     <li class="page-item"><a class="page-link" href="/Blogs/PBT/" aria-label="Next post">&raquo;</a></li>
@@ -229,6 +313,6 @@
 </footer>
 <button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
 <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-<script defer src="/js/site.js"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
 </body>
 </html>

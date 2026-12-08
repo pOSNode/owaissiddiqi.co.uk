@@ -117,6 +117,21 @@ def meta(page, prop):
     return html.unescape(m.group(1)) if m else ""
 
 
+def card_dates():
+    """Publish date of each post, as shown on its card on the blog page."""
+    blog = (ROOT / "Blogs/index.html").read_text()
+    dates = {}
+    for card in blog.split('<div class="col-md-6 col-lg-4 post')[1:]:
+        d = re.search(r'<time datetime="([^"]*)"', card)
+        h = re.search(r'href="(/Blogs/[^"]+/)"', card)
+        if d and h:
+            dates[h.group(1)] = d.group(1)
+    return dates
+
+
+CARD_DATES = card_dates()
+
+
 def structured_data(f, url, page):
     """JSON-LD describing the page: who Owais is, and each blog post as an article."""
     if url == "/":
@@ -128,7 +143,8 @@ def structured_data(f, url, page):
     elif url.startswith("/Blogs/") and url != "/Blogs/":
         graph = [{"@type": "BlogPosting", "headline": meta(page, "og:title"), "description": meta(page, "description"),
                   "image": meta(page, "og:image"), "url": SITE + url, "mainEntityOfPage": SITE + url,
-                  "datePublished": git_date(f, first=True), "dateModified": git_date(f),
+                  "datePublished": CARD_DATES.get(url, git_date(f, first=True)),
+                  "dateModified": max(CARD_DATES.get(url, ""), git_date(f)),
                   "author": {"@id": PERSON["@id"]}, "inLanguage": "en-GB"}, PERSON]
     else:
         return ""
@@ -159,11 +175,19 @@ def css_versions():
     return {c.name: hashlib.sha1(c.read_bytes()).hexdigest()[:8] for c in (ROOT / "css").glob("*.css")}
 
 
+def js_versions():
+    return {j.name: hashlib.sha1(j.read_bytes()).hexdigest()[:8] for j in (ROOT / "js").glob("*.js")}
+
+
+JS_LINK_RE = re.compile(r'src="/js/([a-z0-9_-]+\.js)(\?v=[^"]*)?"')
+
+
 CSS_LINK_RE = re.compile(r'href="/css/([a-z0-9_-]+\.css)(\?v=[^"]*)?"')
 
 
 def build():
     versions = css_versions()
+    jsv = js_versions()
     header = (ROOT / "_build/header.html").read_text().rstrip("\n")
     footer = (ROOT / "_build/footer.html").read_text().rstrip("\n")
     changed, entries = [], []
@@ -175,6 +199,7 @@ def build():
         new = HEADER_RE.sub(lambda _: header.replace("{{NAV}}", nav_html(url)), html, count=1)
         new = FOOTER_RE.sub(lambda _: footer, new, count=1)
         new = CSS_LINK_RE.sub(lambda m: f'href="/css/{m.group(1)}?v={versions.get(m.group(1), "1")}"', new)
+        new = JS_LINK_RE.sub(lambda m: f'src="/js/{m.group(1)}?v={jsv.get(m.group(1), "1")}"', new)
         new = seo(f, url, new)
         if new != html:
             f.write_text(new)
