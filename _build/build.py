@@ -147,6 +147,8 @@ def seo(f, url, page):
             page = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: tag, page, count=1)
         else:
             page = page.replace("</title>", "</title>\n" + tag, 1)
+        page = re.sub(r'<meta property="og:url" content="[^"]*">',
+                      lambda _: f'<meta property="og:url" content="{SITE}{url}">', page, count=1)
     page = re.sub(r"\n+</head>", "\n</head>", LD_RE.sub("", page), count=1)
     ld = structured_data(f, url, page) if url not in NOINDEX else ""
     return page.replace("\n</head>", ld + "\n</head>", 1) if ld else page
