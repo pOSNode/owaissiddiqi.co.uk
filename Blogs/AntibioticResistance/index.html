@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/fonts.css?v=cfaad663">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>Antibiotic Resistance: Why Our Best Medicines Are Failing – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="How bacteria become resistant to antibiotics, how big the problem really is, and what is being done about it, from new drug classes to phage therapy.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/AntibioticResistance/">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="Antibiotic Resistance: Why Our Best Medicines Are Failing">
+<meta property="og:description" content="How bacteria become resistant to antibiotics, how big the problem really is, and what is being done about it, from new drug classes to phage therapy.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/AntibioticResistance/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "Antibiotic Resistance: Why Our Best Medicines Are Failing",
+   "description": "How bacteria become resistant to antibiotics, how big the problem really is, and what is being done about it, from new drug classes to phage therapy.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/AntibioticResistance/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/AntibioticResistance/",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">Antibiotic Resistance</h1>
+    <p class="lead-ed rv" style="--d:.12s">Why our best medicines are starting to fail, and what comes next</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2026-12-08">8 December 2026</time></p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#what">What are antibiotics?</a></li>
+          <li><a href="#resistance">What is antibiotic resistance?</a></li>
+          <li><a href="#how">How bacteria become resistant</a>
+            <ul>
+              <li><a href="#mutation">Mutation and survival of the fittest</a></li>
+              <li><a href="#sharing">Sharing genes</a></li>
+              <li><a href="#tricks">The tricks bacteria use</a></li>
+            </ul></li>
+          <li><a href="#why">Why is it getting worse?</a></li>
+          <li><a href="#scale">How big is the problem?</a></li>
+          <li><a href="#new">Fighting back</a>
+            <ul>
+              <li><a href="#drugs">New antibiotics</a></li>
+              <li><a href="#ai">Antibiotics found by AI</a></li>
+              <li><a href="#phage">Phage therapy</a></li>
+              <li><a href="#money">Fixing the economics</a></li>
+            </ul></li>
+          <li><a href="#you">What you can do</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#refs">References</a></li>
+        </ol>
+
+        <h2 id="what">What are antibiotics?</h2>
+        <p>Antibiotics are medicines that kill bacteria or stop them from growing. Before they existed, a scratch that became infected, a bout of pneumonia or a difficult childbirth could easily be fatal. The first widely used antibiotic, penicillin, was discovered by Alexander Fleming in 1928, when he noticed that a mould growing on one of his plates had killed the bacteria around it. Mass production during the Second World War turned it into one of the most important medicines ever made.</p>
+        <p>Antibiotics work by attacking parts of bacteria that human cells do not have, such as the bacterial cell wall or the machinery bacteria use to make proteins. That is why they can kill bacteria without harming us. It is also why they do nothing against viruses, such as those that cause colds and flu, which work in a completely different way.</p>
+
+        <h2 id="resistance">What is antibiotic resistance?</h2>
+        <p>Antibiotic resistance is when bacteria change so that a medicine that used to kill them no longer works. It is part of a wider problem called antimicrobial resistance (AMR), which also covers viruses, fungi and parasites becoming resistant to the drugs used against them.</p>
+        <p>It is important to be clear about one thing: it is the <em>bacteria</em> that become resistant, not the person. Your body does not become "immune" to antibiotics. But the bacteria living in and on you can become resistant, and they can then spread to other people.</p>
+        <p>Fleming saw this coming. In his Nobel Prize lecture in 1945, he warned that using too little penicillin could teach bacteria to resist it <sup>[1]</sup>.</p>
+
+        <h2 id="how">How bacteria become resistant</h2>
+        <h3 id="mutation">Mutation and survival of the fittest</h3>
+        <p>Bacteria multiply very quickly, some dividing every 20 minutes or so, and each time they copy their DNA there is a small chance of a mistake, called a mutation. Most mutations do nothing useful. But occasionally one happens to protect the bacterium against an antibiotic.</p>
+        <p>When an antibiotic is used, it kills the bacteria that are sensitive to it, and the rare resistant ones survive. With their competitors gone, they multiply and take over. This is natural selection, the same process that drives evolution, happening fast enough to watch.</p>
+
+        <h3 id="sharing">Sharing genes</h3>
+        <p>Bacteria have another trick that animals do not: they can pass genes directly to each other, even between different species. Resistance genes often sit on small loops of DNA called plasmids, which can be copied from one bacterium to another. This means a resistance gene that appears in one type of bacteria can spread to many others <sup>[2]</sup>.</p>
+
+        <h3 id="tricks">The tricks bacteria use</h3>
+        <p>Resistance genes protect bacteria in a handful of ways.</p>
+        <em><ins>Table 1:</ins></em> How bacteria resist antibiotics | Source: <em>own summary, based on [2], [3]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th>Trick</th><th>How it works</th><th>Example</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Destroy the drug</td><td>Make an enzyme that breaks the antibiotic apart</td><td>Beta-lactamase enzymes that break down penicillins</td></tr>
+              <tr><td>Change the target</td><td>Alter the part of the cell the drug attacks, so it no longer fits</td><td>MRSA, which makes a different cell-wall protein that methicillin cannot block</td></tr>
+              <tr><td>Pump it out</td><td>Use pumps in the cell wall to push the drug out before it can work</td><td>Efflux pumps in many gut bacteria</td></tr>
+              <tr><td>Keep it out</td><td>Change the cell's outer layer so less of the drug gets in</td><td>Reduced entry channels in some hospital infections</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="why">Why is it getting worse?</h2>
+        <p>Resistance happens naturally, but human behaviour has sped it up enormously.</p>
+        <ul>
+          <li><strong>Using antibiotics when they are not needed.</strong> Antibiotics are still sometimes taken for colds, sore throats and coughs caused by viruses, where they cannot help but still give bacteria a chance to adapt.</li>
+          <li><strong>Antibiotics in farming.</strong> Large amounts of antibiotics have been used in livestock, in some countries to make animals grow faster. Resistant bacteria can pass to people through food and the environment.</li>
+          <li><strong>Infections spreading.</strong> Poor sanitation, crowded hospitals and international travel help resistant bacteria move from person to person and country to country.</li>
+          <li><strong>Very few new drugs.</strong> Most of the antibiotic classes we rely on were discovered between the 1940s and the 1980s. Far fewer have been found since.</li>
+        </ul>
+
+        <h2 id="scale">How big is the problem?</h2>
+        <p>It is already one of the leading causes of death in the world. A major study estimated that in 2019, infections resistant to antibiotics directly caused 1.27 million deaths, and were involved in nearly 5 million <sup>[4]</sup>. That is more than HIV or malaria.</p>
+        <p>And it is expected to grow. A follow-up study forecast that between 2025 and 2050, more than 39 million people could die as a direct result of resistant infections <sup>[5]</sup>. The World Health Organization keeps a list of the bacteria it is most worried about, which includes resistant forms of <em>E. coli</em>, <em>Klebsiella pneumoniae</em> and <em>Acinetobacter baumannii</em> <sup>[6]</sup>.</p>
+        <p>The real fear is not just untreatable superbugs, but what resistance would mean for the rest of medicine. Caesarean sections, hip replacements, chemotherapy and organ transplants all rely on antibiotics to prevent and treat infections. Without them, routine operations become far riskier.</p>
+
+        <h2 id="new">Fighting back</h2>
+        <h3 id="drugs">New antibiotics</h3>
+        <p>New antibiotics are being found, though slowly. In 2024, researchers described zosurabalpin, a new class of antibiotic that kills a drug-resistant form of <em>Acinetobacter baumannii</em> in a way no existing antibiotic does <sup>[7]</sup>. It is still being tested, but finding an entirely new class against one of the hardest bacteria to treat is a big step.</p>
+
+        <h3 id="ai">Antibiotics found by AI</h3>
+        <p>This is the part I find most exciting. In 2020, a team trained a machine learning model on thousands of molecules and whether they could stop <em>E. coli</em> growing. The model then screened millions of other molecules and picked out one, which they named halicin after the computer in <em>2001: A Space Odyssey</em>. It turned out to kill a wide range of bacteria, including some resistant to existing drugs, and it works in an unusual way that may make resistance harder to develop <sup>[8]</sup>. Computers cannot replace the lab work needed to turn a molecule into a medicine, but they can make the search far faster.</p>
+
+        <h3 id="phage">Phage therapy</h3>
+        <p>Bacteriophages, or phages, are viruses that infect and kill bacteria but leave human cells alone. They were used to treat infections before antibiotics took over, and interest has returned. In one well-known case, a teenager with cystic fibrosis and a life-threatening drug-resistant infection was treated with a cocktail of phages, including some genetically engineered to kill her bacteria more effectively, and her condition improved <sup>[9]</sup>. Each phage only attacks certain bacteria, which makes treatment precise but means it often has to be tailored to each patient.</p>
+
+        <h3 id="money">Fixing the economics</h3>
+        <p>New antibiotics face an odd problem: the better they are, the less they should be used, so they are kept in reserve for the most serious infections. That makes it hard for companies to earn back the cost of developing them. The UK has been trying a different approach, paying for access to important new antibiotics through a fixed subscription rather than paying per prescription, so that developers are rewarded even when the drug is rarely used.</p>
+
+        <h2 id="you">What you can do</h2>
+        <ul>
+          <li><strong>Do not expect antibiotics for colds or flu.</strong> They do not work on viruses.</li>
+          <li><strong>Take antibiotics exactly as prescribed</strong>, and ask your doctor or pharmacist if you are unsure how long to take them for.</li>
+          <li><strong>Never share antibiotics</strong> or use leftover ones from a previous illness.</li>
+          <li><strong>Return unused antibiotics</strong> to a pharmacy rather than throwing them away.</li>
+          <li><strong>Keep up to date with vaccines</strong> and wash your hands. Preventing infections is the best way to avoid needing antibiotics at all.</li>
+        </ul>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>Can I become resistant to antibiotics?</h4>
+        <p>No. It is the bacteria that become resistant, not you. But resistant bacteria can live in your body without making you ill, and then cause an infection that is harder to treat, or spread to someone else.</p>
+        <h4>Should I always finish the course?</h4>
+        <p>Follow the advice of whoever prescribed it. "Always finish the course" has been the standard message for decades, but some experts have argued that for many infections shorter courses work just as well <sup>[10]</sup>, and the ideal length depends on the infection. Do not stop early on your own judgement.</p>
+        <h4>Do antibacterial soaps help?</h4>
+        <p>For everyday use at home, ordinary soap and water is enough. Washing your hands properly matters far more than the type of soap.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>Antibiotics changed medicine so completely that it is easy to forget how recent they are. Resistance threatens to undo a lot of that progress, not through a single dramatic event but slowly, one infection at a time. The good news is that the problem is well understood, and there are real reasons for hope: new classes of drug, an old idea in phage therapy coming back, and new tools for discovery.</p>
+        <p>As someone who works with data and machine learning in biology, the halicin story stands out to me. It is a clear example of computers doing something genuinely useful in medicine: not replacing scientists, but helping them search a space far too large to explore by hand. I think we will see a lot more of it.</p>
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">References</h2>
+        <p>[1] Fleming, A. (1945). Penicillin. Nobel Lecture, 11 December 1945. [online] <a href="https://www.nobelprize.org/prizes/medicine/1945/fleming/lecture/" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[2] Munita, J.M. and Arias, C.A. (2016). Mechanisms of antibiotic resistance. <em>Microbiology Spectrum</em>, 4(2). Available at: https://doi.org/10.1128/microbiolspec.VMBF-0016-2015</p>
+        <p>[3] Blair, J.M.A. et al. (2015). Molecular mechanisms of antibiotic resistance. <em>Nature Reviews Microbiology</em>, 13, 42–51. Available at: https://doi.org/10.1038/nrmicro3380</p>
+        <p>[4] Antimicrobial Resistance Collaborators (2022). Global burden of bacterial antimicrobial resistance in 2019: a systematic analysis. <em>The Lancet</em>, 399(10325), 629–655. Available at: https://doi.org/10.1016/S0140-6736(21)02724-0</p>
+        <p>[5] GBD 2021 Antimicrobial Resistance Collaborators (2024). Global burden of bacterial antimicrobial resistance 1990–2021: a systematic analysis with forecasts to 2050. <em>The Lancet</em>, 404(10459), 1199–1226. Available at: https://doi.org/10.1016/S0140-6736(24)01867-1</p>
+        <p>[6] World Health Organization (2024). WHO Bacterial Priority Pathogens List 2024. [online] <a href="https://www.who.int/publications/i/item/9789240093461" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[7] Zampaloni, C. et al. (2024). A novel antibiotic class targeting the lipopolysaccharide transporter. <em>Nature</em>, 625, 566–571. Available at: https://doi.org/10.1038/s41586-023-06873-0</p>
+        <p>[8] Stokes, J.M. et al. (2020). A deep learning approach to antibiotic discovery. <em>Cell</em>, 180(4), 688–702. Available at: https://doi.org/10.1016/j.cell.2020.01.021</p>
+        <p>[9] Dedrick, R.M. et al. (2019). Engineered bacteriophages for treatment of a patient with a disseminated drug-resistant <em>Mycobacterium abscessus</em>. <em>Nature Medicine</em>, 25, 730–733. Available at: https://doi.org/10.1038/s41591-019-0437-z</p>
+        <p>[10] Llewelyn, M.J. et al. (2017). The antibiotic course has had its day. <em>BMJ</em>, 358, j3418. Available at: https://doi.org/10.1136/bmj.j3418</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation, newest first">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/CRISPR/" aria-label="Newer post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Pipelines/">Reproducible Pipelines<time datetime="2026-12-08">Dec 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/GutMicrobiome/">Gut Microbiome<time datetime="2026-12-08">Dec 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CRISPR/">CRISPR<time datetime="2026-12-08">Dec 2026</time></a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">Antibiotic Resistance<time datetime="2026-12-08">Dec 2026</time></span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vaccines<time datetime="2026-11-17">Nov 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/NanoporeProteins/">Nanopore Proteins<time datetime="2026-11-03">Nov 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs Single-Cell<time datetime="2026-07-22">Jul 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/">Liquid Biopsy<time datetime="2025-09-17">Sep 2025</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/">ML in Biology<time datetime="2025-05-21">May 2025</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/">RNA-seq QC<time datetime="2024-11-14">Nov 2024</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">COVID Vaccines<time datetime="2021-01-26">Jan 2021</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia<time datetime="2020-11-03">Nov 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA Storage<time datetime="2020-09-01">Sep 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">Is AI Dangerous?<time datetime="2020-07-27">Jul 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics<time datetime="2020-06-25">Jun 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID-19<time datetime="2020-05-31">May 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB Colour<time datetime="2019-11-16">Nov 2019</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">Proton Beam Therapy<time datetime="2019-08-19">Aug 2019</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/" aria-label="Older post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
+</body>
+</html>

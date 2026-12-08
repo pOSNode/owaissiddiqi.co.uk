@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/fonts.css?v=cfaad663">
+<link rel="stylesheet" href="/css/site.css?v=f8ca0aa8">
+<link rel="icon" href="/img/icon.png" type="image/png">
+<title>CRISPR: How Gene Editing Went From Bacteria to the Clinic – Owais Siddiqi</title>
+<meta name="author" content="Owais Siddiqi">
+<meta name="description" content="How CRISPR gene editing works, what base and prime editing add, the first approved CRISPR therapy, and the ethical lines around editing human DNA.">
+<link rel="canonical" href="https://owaissiddiqi.co.uk/Blogs/CRISPR/">
+<link rel="stylesheet" href="/css/post.css?v=8f507fba">
+<noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Owais Siddiqi">
+<meta property="og:title" content="CRISPR: How Gene Editing Went From Bacteria to the Clinic">
+<meta property="og:description" content="How CRISPR gene editing works, what base and prime editing add, the first approved CRISPR therapy, and the ethical lines around editing human DNA.">
+<meta property="og:url" content="https://owaissiddiqi.co.uk/Blogs/CRISPR/">
+<meta property="og:image" content="https://owaissiddiqi.co.uk/img/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Owais Siddiqi, data scientist in computational biology">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json" data-build>
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BlogPosting",
+   "headline": "CRISPR: How Gene Editing Went From Bacteria to the Clinic",
+   "description": "How CRISPR gene editing works, what base and prime editing add, the first approved CRISPR therapy, and the ethical lines around editing human DNA.",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "url": "https://owaissiddiqi.co.uk/Blogs/CRISPR/",
+   "mainEntityOfPage": "https://owaissiddiqi.co.uk/Blogs/CRISPR/",
+   "datePublished": "2026-12-08",
+   "dateModified": "2026-12-08",
+   "author": {
+    "@id": "https://owaissiddiqi.co.uk/#owais"
+   },
+   "inLanguage": "en-GB"
+  },
+  {
+   "@type": "Person",
+   "@id": "https://owaissiddiqi.co.uk/#owais",
+   "name": "Owais Siddiqi",
+   "url": "https://owaissiddiqi.co.uk/",
+   "image": "https://owaissiddiqi.co.uk/img/og-card.jpg",
+   "jobTitle": "Data Scientist",
+   "description": "Data scientist in bioinformatics and computational biology, building machine learning models and sequencing pipelines for genomic, proteomic and clinical data.",
+   "sameAs": [
+    "https://www.linkedin.com/in/owaissidd/",
+    "https://github.com/pOSNode"
+   ],
+   "alumniOf": [
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Imperial College London"
+    },
+    {
+     "@type": "CollegeOrUniversity",
+     "name": "Queen Mary University of London"
+    }
+   ],
+   "knowsAbout": [
+    "Bioinformatics",
+    "Computational biology",
+    "Machine learning",
+    "RNA-seq",
+    "Next-generation sequencing",
+    "Nextflow",
+    "Python",
+    "Liquid biopsy",
+    "Cancer vaccines"
+   ],
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "London",
+    "addressCountry": "GB"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="sticky-top">
+<nav class="navbar navbar-expand-md site-nav" aria-label="Main">
+  <div class="wrap">
+    <a class="navbar-brand p-0 m-0" href="/"><img src="/img/logoB.png" alt="Owais Siddiqi home" width="79" height="38"></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav" aria-controls="nav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse flex-grow-0" id="nav">
+      <ul class="navbar-nav">
+        <li class="nav-item"><a class="nav-link ul" href="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Blogs/" aria-current="true">Blog</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Projects/">Projects</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/Learn/">Learn</a></li>
+        <li class="nav-item"><a class="nav-link ul" href="/CV/">CV</a></li>
+        <li class="nav-item"><a class="nav-link ul nav-cta" href="/Work/">Work with me</a></li>
+        <li class="nav-item"><a class="nav-link ic" href="mailto:omsiddiqi01@gmail.com" aria-label="Email Owais"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2zm2-1a1 1 0 0 0-1 1v.217l7 4.2 7-4.2V4a1 1 0 0 0-1-1zm13 2.383-4.708 2.825L15 11.105zm-.034 6.876-5.64-3.471L8 9.583l-1.326-.795-5.64 3.47A1 1 0 0 0 2 13h12a1 1 0 0 0 .966-.741M1 11.105l4.708-2.897L1 5.383z"/></svg><span>Email</span></a></li>
+        <li class="nav-item"><a class="nav-link ic" href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer" aria-label="Owais on LinkedIn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M0 1.146C0 .513.526 0 1.175 0h13.65C15.474 0 16 .513 16 1.146v13.708c0 .633-.526 1.146-1.175 1.146H1.175C.526 16 0 15.487 0 14.854zm4.943 12.248V6.169H2.542v7.225zm-1.2-8.212c.837 0 1.358-.554 1.358-1.248-.015-.709-.52-1.248-1.342-1.248S2.4 3.226 2.4 3.934c0 .694.521 1.248 1.327 1.248zm4.908 8.212V9.359c0-.216.016-.432.08-.586.173-.431.568-.878 1.232-.878.869 0 1.216.662 1.216 1.634v3.865h2.401V9.25c0-2.22-1.184-3.252-2.764-3.252-1.274 0-1.845.7-2.165 1.193v.025h-.016l.016-.025V6.169h-2.4c.03.678 0 7.225 0 7.225z"/></svg><span>LinkedIn</span></a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+</header>
+
+<main id="main">
+<section class="hero hero-page" aria-labelledby="post-title">
+  <div class="glow g1" aria-hidden="true"></div><div class="glow g2" aria-hidden="true"></div>
+  <div class="wrap">
+    <p class="label rv" data-layout-label><a href="/Blogs/">Blog</a></p>
+    <h1 id="post-title" class="rv" style="--d:.06s">CRISPR and Gene Editing</h1>
+    <p class="lead-ed rv" style="--d:.12s">From a bacterial immune system to an approved medicine</p>
+    <p class="post-meta rv" style="--d:.18s"><time datetime="2026-12-08">8 December 2026</time></p>
+  </div>
+</section>
+
+<article class="post" aria-labelledby="post-title">
+<div class="wrap"><div class="post-body">
+<h2 id="contents">Contents</h2>
+        <ol type="1">
+          <li><a href="#genes">Genes, mutations and why we would want to edit them</a></li>
+          <li><a href="#bacteria">An idea borrowed from bacteria</a></li>
+          <li><a href="#how">How CRISPR-Cas9 works</a>
+            <ul>
+              <li><a href="#find">Finding the right spot</a></li>
+              <li><a href="#cut">Cutting the DNA</a></li>
+              <li><a href="#repair">Letting the cell repair it</a></li>
+            </ul></li>
+          <li><a href="#beyond">Beyond cutting: base and prime editing</a></li>
+          <li><a href="#tools">The toolkit at a glance</a></li>
+          <li><a href="#clinic">CRISPR in the clinic</a>
+            <ul>
+              <li><a href="#casgevy">The first approved CRISPR medicine</a></li>
+              <li><a href="#inbody">Editing inside the body</a></li>
+              <li><a href="#kj">A treatment made for one patient</a></li>
+            </ul></li>
+          <li><a href="#limits">The limits and risks</a></li>
+          <li><a href="#ethics">Where should the line be?</a></li>
+          <li><a href="#data">The data behind every edit</a></li>
+          <li><a href="#faq">Frequently asked questions</a></li>
+          <li><a href="#conclusion">Conclusion</a></li>
+          <li><a href="#refs">References</a></li>
+        </ol>
+
+        <h2 id="genes">Genes, mutations and why we would want to edit them</h2>
+        <p>Your DNA is a set of instructions written in four chemical letters: A, C, G and T. A gene is a stretch of those letters that tells a cell how to make one particular protein. The human genome has about three billion letters, and a change to just one of them can be enough to cause a serious disease.</p>
+        <p>Sickle cell disease is a classic example. A single letter change in the gene for haemoglobin, the protein that carries oxygen in red blood cells, makes the protein clump together. Red blood cells then bend into a stiff sickle shape, block small blood vessels and cause severe pain, organ damage and a shorter life. Thousands of other conditions are caused by single faulty genes in the same way.</p>
+        <p>For most of medical history, the best we could do was treat the symptoms. The dream of gene editing is to go to the root of the problem and correct the instructions themselves. For decades that was slow, expensive and unreliable. Then, in 2012, a tool borrowed from bacteria changed everything.</p>
+
+        <h2 id="bacteria">An idea borrowed from bacteria</h2>
+        <p>Bacteria are attacked by viruses called bacteriophages, or phages, all the time. In 1987, scientists in Japan noticed a strange pattern in the DNA of <em>E. coli</em>: short sequences repeated over and over, separated by unique stretches in between <sup>[1]</sup>. These were later named CRISPR, short for Clustered Regularly Interspaced Short Palindromic Repeats.</p>
+        <p>Nobody knew what they were for until researchers noticed that the unique stretches matched the DNA of phages. In 2007, a team working with <em>Streptococcus thermophilus</em>, a bacterium used to make yoghurt, showed what was going on <sup>[2]</sup>. When the bacteria survived a phage attack, they stored a short piece of the virus's DNA in their CRISPR region. Next time that virus attacked, the bacteria used the stored piece as a "mugshot" to recognise it, and a set of CRISPR-associated (Cas) proteins cut up the invader's DNA. CRISPR is, in short, a bacterial immune system with a memory.</p>
+        <p>In 2012, Jennifer Doudna, Emmanuelle Charpentier and their colleagues showed that one of these Cas proteins, Cas9, could be reprogrammed <sup>[3]</sup>. By changing a short guide RNA, they could point Cas9 at almost any DNA sequence they chose and cut it there. They also simplified the system by joining its two RNA parts into a single guide. Within months, other groups had shown that the same approach worked in human and mouse cells <sup>[4]</sup>. Doudna and Charpentier were awarded the Nobel Prize in Chemistry in 2020 <sup>[5]</sup>.</p>
+
+        <h2 id="how">How CRISPR-Cas9 works</h2>
+        <h3 id="find">Finding the right spot</h3>
+        <p>The system has two parts. The first is a guide RNA, a short molecule about 20 letters long whose sequence matches the piece of DNA you want to change. The second is Cas9, a protein that acts as the scissors. The guide RNA holds on to Cas9 and leads it along the genome until it finds DNA matching its own sequence.</p>
+        <p>Cas9 also needs a short signal sitting next to the target, called a PAM. Without it, Cas9 will not cut, which is one reason not every spot in the genome can be edited with the original version of the tool.</p>
+        <h3 id="cut">Cutting the DNA</h3>
+        <p>Once the guide RNA has matched and the PAM is present, Cas9 cuts both strands of the DNA. That is the whole of what the tool itself does: it makes a precise break in one chosen place.</p>
+        <h3 id="repair">Letting the cell repair it</h3>
+        <p>The actual editing is done by the cell. A broken strand of DNA is dangerous, so cells have machinery to fix it, and there are two main ways they do so.</p>
+        <ul>
+          <li><strong>Quick repair.</strong> The cell glues the two ends back together, often losing or adding a few letters in the process. That usually breaks the gene, which is useful when the aim is to switch a gene off.</li>
+          <li><strong>Template repair.</strong> If a matching piece of DNA is supplied alongside the editing tools, the cell can copy from it while repairing, writing in a chosen sequence. This is how a faulty gene can be corrected, but it is much less efficient and only works well in dividing cells.</li>
+        </ul>
+        <p>That imbalance explains a lot about the field. Switching genes off has been straightforward for years. Writing in a specific correction has been the hard part.</p>
+
+        <h2 id="beyond">Beyond cutting: base and prime editing</h2>
+        <p>Because double-strand breaks are messy, researchers built tools that avoid them.</p>
+        <p><strong>Base editing</strong>, published in 2016, uses a version of Cas9 that no longer cuts, attached to an enzyme that chemically converts one DNA letter into another <sup>[6]</sup>. It is like correcting a single typo rather than cutting out the line and retyping it. Base editors cannot make every possible change, but for single-letter mutations they are far cleaner and more efficient.</p>
+        <p><strong>Prime editing</strong>, published in 2019, goes further <sup>[7]</sup>. It pairs a modified Cas9 with an enzyme that writes DNA, plus a longer guide that carries the new sequence to be written. In principle it can make a much wider range of edits, including small insertions and deletions, without relying on the cell's template repair. It is more complex, and still mostly in research and early trials.</p>
+
+        <em><ins>Table 1:</ins></em> The main gene editing tools, compared | Source: <em>own summary, based on [3], [6], [7]</em>
+        <div class="table-responsive">
+          <table class="table table-hover table-sm">
+            <thead class="table-dark">
+              <tr><th>Tool</th><th>What it does</th><th>Good for</th><th>Main limitation</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Cas9 (standard)</td><td>Cuts both DNA strands at a chosen spot</td><td>Switching a gene off</td><td>Repair is unpredictable</td></tr>
+              <tr><td>Cas9 with a template</td><td>Cuts, then the cell copies a supplied sequence</td><td>Correcting a gene</td><td>Inefficient; needs dividing cells</td></tr>
+              <tr><td>Base editing</td><td>Converts one letter into another, no cut</td><td>Single-letter mutations</td><td>Only certain letter swaps</td></tr>
+              <tr><td>Prime editing</td><td>Writes a short new sequence in place</td><td>A wide range of small edits</td><td>Larger, more complex, newer</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="clinic">CRISPR in the clinic</h2>
+        <h3 id="casgevy">The first approved CRISPR medicine</h3>
+        <p>In November 2023, the UK medicines regulator, the MHRA, became the first in the world to approve a CRISPR-based therapy <sup>[8]</sup>. Casgevy treats sickle cell disease and transfusion-dependent beta thalassaemia, two inherited blood conditions.</p>
+        <p>What it does is clever. Rather than repairing the faulty adult haemoglobin gene, it switches back on the fetal haemoglobin that we all make before birth and then stop making. A patient's own blood stem cells are collected, edited outside the body to disable the switch that silences fetal haemoglobin, and returned after chemotherapy has cleared the bone marrow. In the trial that supported approval, most patients with sickle cell disease stopped having the severe pain crises that define the condition <sup>[9]</sup>.</p>
+        <p>The catch is that it is a major procedure, not a pill. It involves chemotherapy, weeks in hospital and a price measured in the millions, which raises hard questions about access, particularly in the countries where sickle cell disease is most common.</p>
+        <h3 id="inbody">Editing inside the body</h3>
+        <p>Editing cells outside the body only works for blood and immune cells. For most organs, the tools have to be delivered in place. In 2021, a trial reported giving CRISPR components intravenously, packaged in tiny fat bubbles that the liver naturally takes up, to treat a disease in which a misfolded protein made by the liver builds up in nerves and the heart <sup>[10]</sup>. Levels of the harmful protein fell sharply and stayed down. It was the first clear demonstration that gene editing could be done inside a living person's body.</p>
+        <h3 id="kj">A treatment made for one patient</h3>
+        <p>In 2025, a team reported treating a baby with a severe metabolic disorder so rare that no commercial therapy would ever be developed for it, using a base editor designed specifically for that child's own mutation <sup>[11]</sup>. From diagnosis to dosing took about six months. The clinical result was early and the follow-up short, but it hints at something important: a future in which the tool is standard and only the guide changes, so ultra-rare diseases become treatable one person at a time.</p>
+
+        <h2 id="limits">The limits and risks</h2>
+        <ul>
+          <li><strong>Off-target edits.</strong> A guide can partly match other places in the genome, and an edit in the wrong place could in principle switch on a cancer gene. Predicting and measuring these is a major part of safety testing.</li>
+          <li><strong>Unwanted changes at the target.</strong> Even at the right spot, repair can delete larger chunks than intended or rearrange the chromosome.</li>
+          <li><strong>Mosaicism.</strong> Not every cell gets edited. For some diseases a fraction is enough; for others it is not.</li>
+          <li><strong>Delivery.</strong> This is the real bottleneck. Getting the tools into the brain, muscle or lungs efficiently and safely is still largely unsolved.</li>
+          <li><strong>Immune reactions.</strong> Cas9 comes from bacteria, and many people already have immune responses to it.</li>
+          <li><strong>Cost.</strong> A one-off treatment priced in the millions does not fit easily into any health system.</li>
+        </ul>
+
+        <h2 id="ethics">Where should the line be?</h2>
+        <p>There is an important distinction here. <strong>Somatic</strong> editing changes the cells of one person, and stops with them. Every therapy described above is somatic. <strong>Germline</strong> editing changes eggs, sperm or embryos, so the change is inherited by any children and by their children.</p>
+        <p>In 2018, a researcher in China, He Jiankui, announced that he had edited the genomes of embryos that were then born as twin girls. The reaction from the scientific community was close to unanimous condemnation: the medical justification was weak, the consent process was criticised, the editing itself was imprecise, and the children carry the consequences for life. He was later convicted and imprisoned for practising medicine illegally.</p>
+        <p>In the UK, editing the genome of an embryo that is then transferred to a person is illegal under the Human Fertilisation and Embryology Act, and research on embryos is tightly licensed. Most countries have comparable bans, and international expert panels have concluded that heritable editing should not proceed at present <sup>[12]</sup>.</p>
+        <p>Not all the ethics is about embryos, though. If a cure costs millions, who gets it? Somewhere between 70 and 80 per cent of people with sickle cell disease are born in sub-Saharan Africa, which is exactly where a treatment requiring chemotherapy and specialist transplant facilities is hardest to deliver. A technology that only reaches wealthy health systems widens the gap it was meant to close.</p>
+        <p>Outside medicine, gene editing is already being used in agriculture. In England, the Genetic Technology (Precision Breeding) Act 2023 created a lighter-touch route for plants and animals whose edits could in principle have arisen through conventional breeding, separating them in law from older GMO rules.</p>
+
+        <h2 id="data">The data behind every edit</h2>
+        <p>From where I sit, the most underappreciated part of gene editing is the sequencing and analysis around it. Designing a guide means searching a whole genome for near-matches and scoring them. Checking what actually happened means sequencing the edited cells deeply and working out which reads represent a true edit, which are sequencing errors, and whether any unintended changes are present at low frequency. Showing that something is <em>absent</em> at the one-in-a-thousand level is a much harder statistical problem than showing it is present.</p>
+        <p>None of that is glamorous, but it is the part that regulators read, and it is the reason approvals take years.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        <h4>Can CRISPR change my children's genes?</h4>
+        <p>Not as it is used in medicine. Approved and trial therapies edit body cells only, so the change is not inherited. Editing embryos for pregnancy is illegal in the UK and most other countries.</p>
+        <h4>Is it a cure?</h4>
+        <p>For some conditions it looks close to one. Patients treated for sickle cell disease have gone years without crises. But follow-up is still measured in years rather than decades, so "long-term remission" is the more honest description for now.</p>
+        <h4>Could it be used to make people taller or smarter?</h4>
+        <p>Traits like height and intelligence involve thousands of genetic variants, each with a tiny effect, alongside a great deal of environment. There is no edit to make. The science is far further from "designer babies" than the headlines suggest.</p>
+        <h4>Why is it so expensive?</h4>
+        <p>Because each treatment today is close to bespoke: cells collected from one person, edited in a specialist facility, tested, and given back under hospital care. Costs should fall if editing inside the body becomes routine.</p>
+
+        <h2 id="conclusion">Conclusion</h2>
+        <p>CRISPR went from a curiosity in bacterial DNA to an approved medicine in about fifteen years, which is remarkably fast. It is a genuinely powerful tool, and the first patients whose lives it has changed are real.</p>
+        <p>But it is not a magic wand. Most of the remaining problems are not about cutting DNA, which is now the easy part. They are about delivering the tools to the right tissue, proving nothing unintended happened, and making any of it affordable. Those are engineering, statistics and policy problems as much as biological ones, which is probably why I find the field so interesting.</p>
+        <p class="mb-0 byline">By <a href="https://www.linkedin.com/in/owaissidd/" target="_blank" rel="noopener noreferrer">Owais M Siddiqi</a></p><br>
+
+        <h2 id="refs">References</h2>
+        <p>[1] Ishino, Y. et al. (1987). Nucleotide sequence of the iap gene, responsible for alkaline phosphatase isozyme conversion in <em>Escherichia coli</em>, and identification of the gene product. <em>Journal of Bacteriology</em>, 169(12), 5429-5433. Available at: https://doi.org/10.1128/jb.169.12.5429-5433.1987</p>
+        <p>[2] Barrangou, R. et al. (2007). CRISPR provides acquired resistance against viruses in prokaryotes. <em>Science</em>, 315(5819), 1709-1712. Available at: https://doi.org/10.1126/science.1138140</p>
+        <p>[3] Jinek, M. et al. (2012). A programmable dual-RNA-guided DNA endonuclease in adaptive bacterial immunity. <em>Science</em>, 337(6096), 816-821. Available at: https://doi.org/10.1126/science.1225829</p>
+        <p>[4] Cong, L. et al. (2013). Multiplex genome engineering using CRISPR/Cas systems. <em>Science</em>, 339(6121), 819-823. Available at: https://doi.org/10.1126/science.1231143</p>
+        <p>[5] The Nobel Prize in Chemistry 2020. [online] <a href="https://www.nobelprize.org/prizes/chemistry/2020/summary/" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[6] Komor, A.C. et al. (2016). Programmable editing of a target base in genomic DNA without double-stranded DNA cleavage. <em>Nature</em>, 533, 420-424. Available at: https://doi.org/10.1038/nature17946</p>
+        <p>[7] Anzalone, A.V. et al. (2019). Search-and-replace genome editing without double-strand breaks or donor DNA. <em>Nature</em>, 576, 149-157. Available at: https://doi.org/10.1038/s41586-019-1711-4</p>
+        <p>[8] Medicines and Healthcare products Regulatory Agency (2023). MHRA authorises world-first gene therapy that aims to cure sickle-cell disease and transfusion-dependent beta-thalassemia. [online] <a href="https://www.gov.uk/government/news/mhra-authorises-world-first-gene-therapy-that-aims-to-cure-sickle-cell-disease-and-transfusion-dependent-thalassemia" target="_blank" rel="noopener noreferrer">Available here</a></p>
+        <p>[9] Frangoul, H. et al. (2021). CRISPR-Cas9 gene editing for sickle cell disease and beta-thalassemia. <em>New England Journal of Medicine</em>, 384, 252-260. Available at: https://doi.org/10.1056/NEJMoa2031054</p>
+        <p>[10] Gillmore, J.D. et al. (2021). CRISPR-Cas9 in vivo gene editing for transthyretin amyloidosis. <em>New England Journal of Medicine</em>, 385, 493-502. Available at: https://doi.org/10.1056/NEJMoa2107454</p>
+        <p>[11] Musunuru, K. et al. (2025). Patient-specific in vivo gene editing to treat a rare genetic disease. <em>New England Journal of Medicine</em>, 392, 2235-2243. Available at: https://doi.org/10.1056/NEJMoa2504747</p>
+        <p>[12] National Academy of Medicine, National Academy of Sciences and the Royal Society (2020). <em>Heritable Human Genome Editing</em>. Washington, DC: The National Academies Press. Available at: https://doi.org/10.17226/25665</p>
+</div></div>
+</article>
+<nav class="post-nav wrap" aria-label="Blog post navigation, newest first">
+  <ul class="pagination">
+    <li class="page-item"><a class="page-link" href="/Blogs/GutMicrobiome/" aria-label="Newer post">&laquo;</a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Pipelines/">Reproducible Pipelines<time datetime="2026-12-08">Dec 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/GutMicrobiome/">Gut Microbiome<time datetime="2026-12-08">Dec 2026</time></a></li>
+    <li class="page-item active" aria-current="page"><span class="page-link">CRISPR<time datetime="2026-12-08">Dec 2026</time></span></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AntibioticResistance/">Antibiotic Resistance<time datetime="2026-12-08">Dec 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/CancerVax/">Cancer Vaccines<time datetime="2026-11-17">Nov 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/NanoporeProteins/">Nanopore Proteins<time datetime="2026-11-03">Nov 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/BulkVsSingleCell/">Bulk vs Single-Cell<time datetime="2026-07-22">Jul 2026</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/LiquidBiopsy/">Liquid Biopsy<time datetime="2025-09-17">Sep 2025</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/MLBiology/">ML in Biology<time datetime="2025-05-21">May 2025</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RNAseqQC/">RNA-seq QC<time datetime="2024-11-14">Nov 2024</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Vax/">COVID Vaccines<time datetime="2021-01-26">Jan 2021</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Dementia/">Dementia<time datetime="2020-11-03">Nov 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/DNA/">DNA Storage<time datetime="2020-09-01">Sep 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AI/">Is AI Dangerous?<time datetime="2020-07-27">Jul 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/Prosthetics/">Prosthetics<time datetime="2020-06-25">Jun 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/COVID/">COVID-19<time datetime="2020-05-31">May 2020</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/RGB/">RGB Colour<time datetime="2019-11-16">Nov 2019</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/PBT/">Proton Beam Therapy<time datetime="2019-08-19">Aug 2019</time></a></li>
+    <li class="page-item"><a class="page-link" href="/Blogs/AntibioticResistance/" aria-label="Older post">&raquo;</a></li>
+  </ul>
+</nav>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap">
+    <div class="clock-time" id="clockTime"></div>
+    <div class="clock-bar" aria-hidden="true"></div>
+    <div class="clock-date" id="clockDate"></div>
+    <p class="copy">&copy; <a href="/">Owais Siddiqi</a> · All rights reserved</p>
+  </div>
+</footer>
+<button class="to-top" id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3.5 14 10l-1.4 1.4L8 6.3 3.4 11.4 2 10z"/></svg></button>
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script defer src="/js/site.js?v=c2c7e3a1"></script>
+</body>
+</html>
