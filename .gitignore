@@ -1,0 +1,3 @@
+# Local tool folders, never part of the site
+.claude/
+.DS_Store
