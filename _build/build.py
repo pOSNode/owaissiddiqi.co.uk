@@ -13,6 +13,8 @@ import html
 import json
 import re
 import subprocess
+from urllib.parse import quote
+from xml.sax.saxutils import escape
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -40,8 +42,9 @@ def pages():
         if any(part.startswith((".", "_")) for part in rel.parts):
             continue
         url = "/" + rel.as_posix()
-        url = url[: -len("index.html")] if url.endswith("index.html") else url
-        yield f, url
+        if rel.name == "index.html":
+            url = url[: -len("index.html")]
+        yield f, quote(url)
 
 
 def nav_html(url):
@@ -57,9 +60,24 @@ def nav_html(url):
     return "\n".join(items)
 
 
+TODAY = datetime.now(timezone.utc).date().isoformat()
+
+
+def changed_since_commit(f):
+    """True if the file has uncommitted changes or is not tracked yet."""
+    tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(f)], cwd=ROOT, capture_output=True).returncode == 0
+    if not tracked:
+        return True
+    return subprocess.run(["git", "diff", "--quiet", "HEAD", "--", str(f)], cwd=ROOT).returncode != 0
+
+
 def last_modified(f):
-    out = subprocess.run(["git", "log", "-1", "--format=%cI", "--", str(f)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
-    return out or datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    """Day the page last changed. A page edited but not yet committed counts as today,
+    so building before a commit gives the same date the commit will."""
+    if changed_since_commit(f):
+        return TODAY
+    out = subprocess.run(["git", "log", "-1", "--format=%cs", "--", str(f)], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return out or TODAY
 
 
 # Pages that should not appear in search results
@@ -86,11 +104,12 @@ LD_RE = re.compile(r'\n?<script type="application/ld\+json" data-build>.*?</scri
 
 
 def git_date(f, first=False):
-    args = ["git", "log", "--format=%cI"] + (["--diff-filter=A", "--follow"] if first else ["-1"]) + ["--", str(f)]
-    out = subprocess.run(args, cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
-    if out:
-        return out[-1] if first else out[0]
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    """First-published or last-modified day for a page, from git."""
+    if not first:
+        return last_modified(f)
+    out = subprocess.run(["git", "log", "--diff-filter=A", "--follow", "--format=%cs", "--", str(f)],
+                         cwd=ROOT, capture_output=True, text=True).stdout.strip().splitlines()
+    return out[-1] if out else TODAY
 
 
 def meta(page, prop):
@@ -122,8 +141,12 @@ def seo(f, url, page):
     if url in NOINDEX:
         if 'name="robots"' not in page:
             page = page.replace("</title>", '</title>\n<meta name="robots" content="noindex">', 1)
-    elif 'rel="canonical"' not in page:
-        page = page.replace("</title>", f'</title>\n<link rel="canonical" href="{SITE}{url}">', 1)
+    else:
+        tag = f'<link rel="canonical" href="{SITE}{url}">'
+        if 'rel="canonical"' in page:
+            page = re.sub(r'<link rel="canonical" href="[^"]*">', lambda _: tag, page, count=1)
+        else:
+            page = page.replace("</title>", "</title>\n" + tag, 1)
     page = re.sub(r"\n+</head>", "\n</head>", LD_RE.sub("", page), count=1)
     ld = structured_data(f, url, page) if url not in NOINDEX else ""
     return page.replace("\n</head>", ld + "\n</head>", 1) if ld else page
@@ -145,6 +168,7 @@ def build():
     for f, url in pages():
         html = f.read_text()
         if not HEADER_RE.search(html) or not FOOTER_RE.search(html):
+            print(f"  warning: {url} has no shared header or footer, so it was skipped")
             continue
         new = HEADER_RE.sub(lambda _: header.replace("{{NAV}}", nav_html(url)), html, count=1)
         new = FOOTER_RE.sub(lambda _: footer, new, count=1)
@@ -159,7 +183,7 @@ def build():
             entries.append((url, last_modified(f), priority))
     xml = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for url, mod, pr in entries:
-        xml += ["<url>", f"  <loc>{SITE}{url}</loc>", f"  <lastmod>{mod}</lastmod>", f"  <priority>{pr}</priority>", "</url>"]
+        xml += ["<url>", f"  <loc>{escape(SITE + url)}</loc>", f"  <lastmod>{mod}</lastmod>", f"  <priority>{pr}</priority>", "</url>"]
     xml.append("</urlset>")
     (ROOT / "sitemap.xml").write_text("\n".join(xml) + "\n")
     (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n")
