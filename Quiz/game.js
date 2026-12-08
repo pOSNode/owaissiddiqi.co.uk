@@ -97,27 +97,41 @@ getNewQuestion = () => {
     acceptingAnswers = true;
 };
 
+// Each answer row is a button: click anywhere on it, or press Enter or Space
+const pick = (choice) => {
+    if (!acceptingAnswers) return;
+
+    acceptingAnswers = false;
+    const selectedAnswer = choice.dataset['number'];
+    const row = choice.parentElement;
+
+    const classToApply =
+        selectedAnswer == currentQuestion.answer ? 'correct' : 'incorrect';
+
+    if (classToApply === 'correct') {
+        incrementScore(CORRECT_BONUS);
+    }
+
+    row.classList.add(classToApply);
+    row.setAttribute('aria-label', row.textContent.trim() + (classToApply === 'correct' ? ', correct' : ', incorrect'));
+
+    setTimeout(() => {
+        row.classList.remove(classToApply);
+        row.removeAttribute('aria-label');
+        getNewQuestion();
+    }, 1000);
+};
+
 choices.forEach((choice) => {
-    choice.addEventListener('click', (e) => {
-        if (!acceptingAnswers) return;
-
-        acceptingAnswers = false;
-        const selectedChoice = e.target;
-        const selectedAnswer = selectedChoice.dataset['number'];
-
-        const classToApply =
-            selectedAnswer == currentQuestion.answer ? 'correct' : 'incorrect';
-
-        if (classToApply === 'correct') {
-            incrementScore(CORRECT_BONUS);
+    const row = choice.parentElement;
+    row.setAttribute('role', 'button');
+    row.setAttribute('tabindex', '0');
+    row.addEventListener('click', () => pick(choice));
+    row.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            pick(choice);
         }
-
-        selectedChoice.parentElement.classList.add(classToApply);
-
-        setTimeout(() => {
-            selectedChoice.parentElement.classList.remove(classToApply);
-            getNewQuestion();
-        }, 1000);
     });
 });
 

@@ -13,7 +13,7 @@
 <title>Industry Experience – Owais Siddiqi</title>
 <meta name="description" content="Owais Siddiqi&#x27;s four industry roles in cancer vaccines, liquid biopsy, healthcare and protein sequencing, with skills, publications and testimonials.">
 <link rel="canonical" href="https://owaissiddiqi.co.uk/Experience/">
-<link rel="stylesheet" href="/css/experience.css?v=53687ae9">
+<link rel="stylesheet" href="/css/experience.css?v=ecac2089">
 <noscript><style>.site-nav .navbar-collapse{display:block}.navbar-toggler{display:none}</style></noscript>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Owais Siddiqi">
@@ -380,6 +380,7 @@
     </div>
     <div class="sk-panel rv" style="--d:.1s">
       <div class="sk-tabs" role="group" aria-label="Choose a view">
+        <span class="sk-pill" aria-hidden="true"></span>
         <button type="button" class="sk-tab" aria-pressed="true">Skills over time</button>
         <button type="button" class="sk-tab" aria-pressed="false">Role profiles</button>
       </div>
@@ -469,12 +470,29 @@
 // Switch the skills section between streaks and role profiles
 (function () {
   var tabs = document.querySelectorAll('.sk-tab'), views = document.querySelectorAll('.sk-view');
+  var pill = document.querySelector('.sk-pill');
+  // Slide the dark pill under whichever tab is pressed
+  function place(i) {
+    pill.style.width = tabs[i].offsetWidth + 'px';
+    pill.style.transform = 'translateX(' + tabs[i].offsetLeft + 'px)';
+  }
   function show(i) {
     tabs.forEach(function (t, j) { t.setAttribute('aria-pressed', String(i === j)); });
     views.forEach(function (v, j) { v.hidden = i !== j; });
+    place(i);
   }
   tabs.forEach(function (t, i) { t.addEventListener('click', function () { show(i); }); });
   show(0);
+  // Settle once fonts load and on resize, without animating the jump
+  function settle() {
+    pill.classList.add('no-anim');
+    tabs.forEach(function (t, i) { if (t.getAttribute('aria-pressed') === 'true') place(i); });
+    pill.offsetWidth;
+    pill.classList.remove('no-anim');
+  }
+  if (document.fonts) document.fonts.ready.then(settle);
+  addEventListener('resize', settle);
+  pill.classList.add('ready');
 })();
 </script>
 <script>

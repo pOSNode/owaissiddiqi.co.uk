@@ -78,3 +78,4 @@
 .high-score .name{flex:1;min-width:0;text-align:left;font-weight:500;color:var(--ink);overflow-wrap:anywhere}
 .high-score .score{font-family:var(--serif);font-size:1.3rem;color:var(--accent)}
 .empty-state{color:var(--muted);margin:.5rem 0 0}
+.choice-container:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
