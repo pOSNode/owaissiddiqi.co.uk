@@ -86,3 +86,5 @@ html:not(.js) .km-all{margin-top:0}
   .km-tab th,.km-tab td{padding-left:.45rem}
   .km-tab .sw{width:12px;margin-right:.3rem}
 }
+.ov .yr{font-size:.85rem;color:var(--muted);margin:-.25rem 0 .5rem}
+.ov .ul.on{margin-top:auto}
